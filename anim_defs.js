@@ -293,19 +293,24 @@
       upd: function (root, u) {}
     },
     calc: {
-      svg: '<circle class="w dr" data-d=".1" data-t=".6" cx="540" cy="860" r="20"/>' +
-        '<path class="w dr" data-d=".6" data-t=".7" d="M540 840 V690"/>' +
-        '<path class="w dr" data-d="1.2" data-t=".9" d="M540 690 C540 600 340 650 340 520 M540 690 C540 600 740 650 740 520"/>' +
-        '<rect class="g dr" data-d="2.0" data-t=".8" x="190" y="300" width="300" height="220" rx="26"/>' +
-        '<rect class="g dr" data-d="2.4" data-t=".8" x="590" y="300" width="300" height="220" rx="26"/>' +
-        '<text class="fi" data-d="3.0" data-y="8" x="340" y="425" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="52" fill="' + IV + '">пакет</text>' +
-        '<text class="fi" data-d="3.3" data-y="8" x="740" y="425" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="52" fill="' + IV + '">отдельно</text>' +
-        '<rect id="sel" x="172" y="282" width="336" height="256" rx="38" fill="none" stroke="' + GOLD + '" stroke-width="5" opacity="0"/>',
+      svg: '<circle class="w dr" data-d=".1" data-t=".8" cx="200" cy="520" r="115"/>' +
+        '<circle class="w dr" data-d="1.6" data-t=".8" cx="540" cy="520" r="115"/>' +
+        '<circle class="w dr" data-d="3.1" data-t=".8" cx="880" cy="520" r="115"/>' +
+        '<path class="g dr" data-d="1.0" data-t=".6" d="M325 520 H415 M395 500 l20 20 l-20 20"/>' +
+        '<path class="g dr" data-d="2.5" data-t=".6" d="M665 520 H755 M735 500 l20 20 l-20 20"/>' +
+        '<g transform="translate(200 520)"><path class="g dr" data-d=".7" data-t=".9" d="M-52 24 a32 32 0 0 1 2 -60 a42 42 0 0 1 80 -8 a34 34 0 0 1 22 68 Z"/>' +
+        '<circle class="g dr" data-d="1.3" data-t=".4" cx="-62" cy="54" r="8"/><circle class="g dr" data-d="1.4" data-t=".4" cx="-80" cy="76" r="5"/></g>' +
+        '<g transform="translate(540 520)"><ellipse class="g dr" data-d="2.2" data-t=".5" cx="0" cy="26" rx="50" ry="17"/><ellipse class="g dr" data-d="2.4" data-t=".5" cx="0" cy="2" rx="50" ry="17"/><ellipse class="g dr" data-d="2.6" data-t=".5" cx="0" cy="-22" rx="50" ry="17"/></g>' +
+        '<path class="g dr" data-d="3.7" data-t=".6" d="M840 524 l28 30 l58 -70" transform="translate(-6 0)"/>' +
+        '<text class="fi" data-d=".9" data-y="8" x="200" y="730" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="42" fill="' + IV + '">представьте</text>' +
+        '<text class="fi" data-d="2.4" data-y="8" x="540" y="730" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="42" fill="' + IV + '">посчитайте</text>' +
+        '<text class="fi" data-d="3.9" data-y="8" x="880" y="730" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="42" fill="' + IV + '">выберите</text>' +
+        '<circle id="hl" cx="200" cy="520" r="132" fill="none" stroke="' + GOLD + '" stroke-width="3" opacity="0"/>',
       upd: function (root, u) {
-        var s = root.querySelector('#sel');
-        if (u < 4.0) { s.setAttribute('opacity', 0); return; }
-        var k = (u - 4.0) / 1.8, ph = k % 2, x = ph < 1 ? 172 + 400 * (ph < 0.5 ? 2 * ph * ph : 1 - 2 * (1 - ph) * (1 - ph)) : 572 - 400 * ((ph - 1) < 0.5 ? 2 * (ph - 1) * (ph - 1) : 1 - 2 * (2 - ph) * (2 - ph));
-        s.setAttribute('x', x); s.setAttribute('opacity', Math.min(1, (u - 4.0) / 0.4));
+        var h = root.querySelector('#hl');
+        if (u < 4.8) { h.setAttribute('opacity', 0); return; }
+        var k = Math.floor((u - 4.8) / 1.0) % 3, ph = ((u - 4.8) % 1.0);
+        h.setAttribute('cx', 200 + 340 * k); h.setAttribute('r', 125 + 14 * ph); h.setAttribute('opacity', 0.8 * (1 - ph));
       }
     }
   };
