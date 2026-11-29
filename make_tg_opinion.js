@@ -23,10 +23,14 @@ const pts = [['01', 'Один ресторан', 'Рядом может быть
   ['02', 'Посчитайте', 'Если едите немного и не пьёте алкоголь, отдельные обеды могут выйти дешевле.'],
   ['03', 'Расписание', 'Еда в отеле идёт по часам, а на экскурсию можно не успеть к обеду.'],
   ['04', 'Когда удобно', 'С детьми или в спокойном пляжном отпуске это действительно удобно.']];
-const s2 = `<div class="bg"></div><div style="position:absolute;inset:0;background:rgba(8,11,14,.8)"></div><div class="wm">InVoyage</div>
-<div class="abs" style="top:150px"><div class="k">моё мнение</div></div>
-<div class="abs" style="top:230px">` + pts.map(p => `<div style="display:flex;gap:36px;padding:30px 0;border-top:1px solid rgba(245,243,238,.28)"><div style="font-size:30px;color:rgba(245,243,238,.6);width:56px;flex:none;padding-top:8px">${p[0]}</div><div><div style="font-size:50px;line-height:1.1">${p[1]}</div><div style="font-size:29px;line-height:1.42;color:rgba(245,243,238,.8);margin-top:12px">${p[2]}</div></div></div>`).join('') + `</div>
-<div class="abs" style="bottom:70px;font-size:32px;line-height:1.35;color:rgba(245,243,238,.9)">Сначала посчитайте, потом выбирайте питание.</div>`;
+const CITY = 'file://' + path.resolve(__dirname, 'library/2026-11-28/batch2_05.jpg');
+const s2 = `<div style="position:absolute;left:0;right:0;top:0;height:470px;background:url(${CITY}) 80% 58%/150%;filter:saturate(.9) contrast(1.03) brightness(.92)"></div>
+<div style="position:absolute;left:0;right:0;top:0;height:470px;background:linear-gradient(180deg,rgba(8,11,14,.45),rgba(8,11,14,0) 40%,rgba(8,11,14,.15))"></div>
+<div class="wm">InVoyage</div>
+<div style="position:absolute;left:0;right:0;top:470px;bottom:0;background:#0f1317"></div>
+<div class="abs" style="top:520px"><div class="k">моё мнение</div></div>
+<div class="abs" style="top:575px">` + pts.map(p => `<div style="display:flex;gap:34px;padding:17px 0;border-top:1px solid rgba(245,243,238,.24)"><div style="font-size:28px;color:rgba(245,243,238,.55);width:52px;flex:none;padding-top:6px">${p[0]}</div><div><div style="font-size:44px;line-height:1.1">${p[1]}</div><div style="font-size:26px;line-height:1.38;color:rgba(245,243,238,.78);margin-top:8px">${p[2]}</div></div></div>`).join('') + `</div>
+<div class="abs" style="bottom:46px;font-size:28px;color:rgba(245,243,238,.9)">Сначала посчитайте, потом выбирайте питание.</div>`;
 (async () => {
   const OUT = path.resolve(__dirname, 'out/telegram_allinc'); fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1350 } }), tmp = path.join(OUT, '_t.html');
