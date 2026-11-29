@@ -23,8 +23,8 @@ const pts = [['01', 'Один ресторан', 'Рядом может быть
   ['02', 'Посчитайте', 'Если едите немного и не пьёте алкоголь, отдельные обеды могут выйти дешевле.'],
   ['03', 'Расписание', 'Еда в отеле идёт по часам, а на экскурсию можно не успеть к обеду.'],
   ['04', 'Когда удобно', 'С детьми или в спокойном пляжном отпуске это действительно удобно.']];
-const CITY = 'file://' + path.resolve(__dirname, 'library/2026-11-28/batch2_05.jpg');
-const s2 = `<div style="position:absolute;left:0;right:0;top:0;height:470px;background:url(${CITY}) 80% 58%/150%;filter:saturate(.9) contrast(1.03) brightness(.92)"></div>
+const CITY = 'file://' + path.resolve(__dirname, 'library/2026-11-29/paris_01.jpg');
+const s2 = `<div style="position:absolute;left:0;right:0;top:0;height:470px;background:url(${CITY}) 50% 46%/cover;filter:saturate(.9) contrast(1.03) brightness(.92)"></div>
 <div style="position:absolute;left:0;right:0;top:0;height:470px;background:linear-gradient(180deg,rgba(8,11,14,.45),rgba(8,11,14,0) 40%,rgba(8,11,14,.15))"></div>
 <div class="wm">InVoyage</div>
 <div style="position:absolute;left:0;right:0;top:470px;bottom:0;background:#0f1317"></div>

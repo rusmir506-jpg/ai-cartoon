@@ -11,6 +11,10 @@ Names: `batchN_NN.jpg` = Nth photo of batch N, in the order sent. Contents, so y
 
 **batch3** (6): 01 hotel balcony view of a stormy sea and beach, 02 Casino Monte-Carlo entrance (a woman in the frame), 03 Nice beach from above, 04 Ibiza street with bougainvillea (duplicate), 05 Ibiza alley (duplicate), 06 Ibiza souvenir stall (duplicate).
 
+## 2026-11-29 (4 photos)
+`paris_NN.jpg` = Nth photo of the batch. Contents:
+01 Eiffel Tower at dusk, lit, with a street lamp (clean, safe to use); 02 pink Rolls-Royce in Saint-Tropez (readable car plate, Louis Vuitton / Celine / Cartier shop signs: avoid or crop); 03 Tiffany & Co on the Champs-Elysees with planters (brand sign, Audi plate and people on the right: crop to the left side); 04 Tiffany & Co storefront with planters (brand signs: use only with a crop, no plates).
+
 ## Before using a photo in a video
 - Skip frames with readable car plates, names on receipts or cups, and recognisable people.
 - Photos that look AI-generated should not be used if the video claims "real photos".
