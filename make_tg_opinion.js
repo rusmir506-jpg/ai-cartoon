@@ -24,13 +24,13 @@ const pts = [['01', 'Один ресторан', 'Рядом может быть
   ['03', 'Расписание', 'Еда в отеле идёт по часам, а на экскурсию можно не успеть к обеду.'],
   ['04', 'Когда удобно', 'С детьми или в спокойном пляжном отпуске это действительно удобно.']];
 const CITY = 'file://' + path.resolve(__dirname, 'library/2026-11-29/paris_01.jpg');
-const s2 = `<div style="position:absolute;left:0;right:0;top:0;height:470px;background:url(${CITY}) 50% 46%/cover;filter:saturate(.9) contrast(1.03) brightness(.92)"></div>
-<div style="position:absolute;left:0;right:0;top:0;height:470px;background:linear-gradient(180deg,rgba(8,11,14,.45),rgba(8,11,14,0) 40%,rgba(8,11,14,.15))"></div>
-<div class="wm">InVoyage</div>
-<div style="position:absolute;left:0;right:0;top:470px;bottom:0;background:#0f1317"></div>
-<div class="abs" style="top:520px"><div class="k">моё мнение</div></div>
-<div class="abs" style="top:575px">` + pts.map(p => `<div style="display:flex;gap:34px;padding:17px 0;border-top:1px solid rgba(245,243,238,.24)"><div style="font-size:28px;color:rgba(245,243,238,.55);width:52px;flex:none;padding-top:6px">${p[0]}</div><div><div style="font-size:44px;line-height:1.1">${p[1]}</div><div style="font-size:26px;line-height:1.38;color:rgba(245,243,238,.78);margin-top:8px">${p[2]}</div></div></div>`).join('') + `</div>
-<div class="abs" style="bottom:46px;font-size:28px;color:rgba(245,243,238,.9)">Сначала посчитайте, потом выбирайте питание.</div>`;
+const s2 = `<div style="position:absolute;left:0;top:0;bottom:0;width:410px;background:url(${CITY}) 50% 50%/cover;filter:saturate(.95) contrast(1.03)"></div>
+<div style="position:absolute;left:0;top:0;bottom:0;width:410px;background:linear-gradient(90deg,rgba(8,11,14,.2),rgba(8,11,14,0) 70%,rgba(15,19,23,.55))"></div>
+<div style="position:absolute;left:410px;right:0;top:0;bottom:0;background:#0f1317"></div>
+<div style="position:absolute;left:60px;top:64px;font-size:24px;letter-spacing:.5em;text-transform:uppercase;color:rgba(245,243,238,.9)">InVoyage</div>
+<div style="position:absolute;left:470px;right:64px;top:64px" class="k">моё мнение</div>
+<div style="position:absolute;left:470px;right:64px;top:130px">` + pts.map(p => `<div style="padding:26px 0;border-top:1px solid rgba(245,243,238,.24)"><div style="font-size:26px;color:rgba(245,243,238,.55)">${p[0]}</div><div style="font-size:44px;line-height:1.1;margin-top:10px">${p[1]}</div><div style="font-size:26px;line-height:1.4;color:rgba(245,243,238,.78);margin-top:10px">${p[2]}</div></div>`).join('') + `</div>
+<div style="position:absolute;left:470px;right:64px;bottom:56px;font-size:28px;line-height:1.35;color:rgba(245,243,238,.9)">Сначала посчитайте, потом выбирайте питание.</div>`;
 (async () => {
   const OUT = path.resolve(__dirname, 'out/telegram_allinc'); fs.mkdirSync(OUT, { recursive: true });
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1350 } }), tmp = path.join(OUT, '_t.html');
