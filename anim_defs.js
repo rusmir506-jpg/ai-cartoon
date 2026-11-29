@@ -231,6 +231,93 @@
         '<path class="w dr" data-d="2.4" data-t="1.0" d="M160 860 q70 -60 140 0 t140 0 t140 0 t140 0 t140 0"/>' +
         '<path class="g dr" data-d="3.4" data-t=".6" d="M470 620 l50 50 l100 -120"/>',
       upd: function () {}
+    },
+    ring: {
+      svg: '<circle class="w dr" data-d=".1" data-t="1.2" cx="540" cy="560" r="230"/>' +
+        '<circle class="fi" data-d="1.4" data-s=".2" cx="540" cy="560" r="18" fill="' + GOLD + '"/>' +
+        '<text class="fi" data-d="1.7" data-y="8" x="540" y="640" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="44" fill="' + IV + '">отель</text>' +
+        '<circle class="fi" data-d="1.90" data-s=".2" cx="882" cy="671" r="15" fill="' + FA('.55') + '"/>' +
+        '<circle class="fi" data-d="2.00" data-s=".2" cx="783" cy="895" r="11" fill="' + FA('.55') + '"/>' +
+        '<circle class="fi" data-d="2.10" data-s=".2" cx="540" cy="920" r="15" fill="' + FA('.55') + '"/>' +
+        '<circle class="fi" data-d="2.20" data-s=".2" cx="296" cy="895" r="11" fill="' + FA('.55') + '"/>' +
+        '<circle class="fi" data-d="2.30" data-s=".2" cx="197" cy="671" r="15" fill="' + FA('.55') + '"/>' +
+        '<circle class="fi" data-d="2.40" data-s=".2" cx="145" cy="431" r="11" fill="' + FA('.55') + '"/>' +
+        '<circle class="fi" data-d="2.50" data-s=".2" cx="328" cy="268" r="15" fill="' + FA('.55') + '"/>' +
+        '<circle class="fi" data-d="2.60" data-s=".2" cx="539" cy="145" r="11" fill="' + FA('.55') + '"/>' +
+        '<circle class="fi" data-d="2.70" data-s=".2" cx="751" cy="268" r="15" fill="' + FA('.55') + '"/>' +
+        '<circle class="fi" data-d="2.80" data-s=".2" cx="934" cy="431" r="11" fill="' + FA('.55') + '"/>' +
+        '<text class="fi" data-d="3.2" data-y="8" x="540" y="190" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="44" fill="' + IV + '">город</text>' +
+        '<circle id="pr" cx="540" cy="560" r="20" fill="none" stroke="' + GOLD + '" stroke-width="3" opacity="0"/>',
+      upd: function (root, u) {
+        var pr = root.querySelector('#pr');
+        if (u < 3.0) { pr.setAttribute('opacity', 0); return; }
+        var k = ((u - 3.0) % 2.0) / 2.0;
+        pr.setAttribute('r', 20 + 200 * k); pr.setAttribute('opacity', 0.7 * (1 - k));
+      }
+    },
+    bars: {
+      svg: '<path class="w dr" data-d=".1" data-t=".8" d="M230 820 H850"/>' +
+        '<rect id="b1" x="330" y="820" width="140" height="0" rx="12" fill="' + FA('.14') + '" stroke="' + IV + '" stroke-width="4"/>' +
+        '<rect id="b2" x="610" y="820" width="140" height="0" rx="12" fill="' + FA('.14') + '" stroke="' + IV + '" stroke-width="4"/>' +
+        '<text class="fi" data-d=".6" data-y="8" x="400" y="890" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="42" fill="' + IV + '">пакет</text>' +
+        '<text class="fi" data-d="1.4" data-y="8" x="680" y="890" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="42" fill="' + IV + '">по факту</text>' +
+        '<path class="g dr" data-d="2.6" data-t=".8" style="opacity:.6" d="M300 400 H800"/>' +
+        '<path class="g dr" data-d="3.3" data-t=".6" d="M810 400 V490 M790 400 H830 M790 490 H830"/>' +
+        '<text class="fi" data-d="3.8" data-y="8" x="850" y="460" font-family="CG,serif" font-style="italic" font-size="44" fill="' + IV + '">меньше?</text>',
+      upd: function (root, u) {
+        var h1 = 420 * out3((u - 0.3) / 1.0), h2 = 340 * out3((u - 1.1) / 1.2);
+        var r1 = root.querySelector('#b1'), r2 = root.querySelector('#b2');
+        r1.setAttribute('y', 820 - h1); r1.setAttribute('height', h1);
+        r2.setAttribute('y', 820 - h2); r2.setAttribute('height', h2);
+      }
+    },
+    day: {
+      svg: '<path class="w dr" data-d=".1" data-t="1.0" d="M150 640 H930"/>' +
+        '<rect class="g dr" data-d=".8" data-t=".6" x="200" y="560" width="110" height="80" rx="16"/>' +
+        '<rect class="g dr" data-d="1.4" data-t=".6" x="485" y="560" width="110" height="80" rx="16"/>' +
+        '<rect class="g dr" data-d="2.0" data-t=".6" x="770" y="560" width="110" height="80" rx="16"/>' +
+        '<text class="fi" data-d="1.0" data-y="8" x="255" y="720" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="40" fill="' + IV + '">завтрак</text>' +
+        '<text class="fi" data-d="1.6" data-y="8" x="540" y="720" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="40" fill="' + IV + '">обед</text>' +
+        '<text class="fi" data-d="2.2" data-y="8" x="825" y="720" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="40" fill="' + IV + '">ужин</text>' +
+        '<rect class="w dr" data-d="3.0" data-t="1.0" x="360" y="400" width="360" height="90" rx="45"/>' +
+        '<text class="fi" data-d="3.6" data-y="8" x="540" y="460" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="44" fill="' + IV + '">экскурсия</text>' +
+        '<path class="g dr" data-d="4.3" data-t=".5" d="M510 585 l60 50 M570 585 l-60 50"/>',
+      upd: function () {}
+    },
+    parasol: {
+      svg: '<path class="w dr" data-d=".1" data-t="1.2" d="M230 520 C230 300 850 300 850 520 Z"/>' +
+        '<path class="g dr" data-d="1.0" data-t=".8" d="M540 345 V520 M390 380 L420 520 M690 380 L660 520"/>' +
+        '<path class="w dr" data-d="1.6" data-t=".7" d="M540 520 V830"/>' +
+        '<path class="g dr" data-d="2.0" data-t=".6" d="M300 830 H780"/>' +
+        '<circle class="g dr" data-d="2.4" data-t=".8" cx="900" cy="240" r="55"/>' +
+        '<path class="g dr" data-d="3.0" data-t=".6" d="M900 150 v-30 M900 330 v30 M810 240 h-30 M990 240 h30"/>' +
+        '<g id="wv"><path class="w dr" data-d="2.8" data-t="1.0" d="M130 900 q70 -50 140 0 t140 0 t140 0 t140 0 t140 0 t140 0"/>' +
+        '<path class="g dr" data-d="3.3" data-t="1.0" d="M130 970 q70 -50 140 0 t140 0 t140 0 t140 0 t140 0 t140 0"/></g>',
+      upd: function (root, u) {
+        root.querySelector('#wv').setAttribute('transform', 'translate(' + (u > 3.6 ? Math.sin((u - 3.6) * 1.6) * 22 : 0) + ' 0)');
+      }
+    },
+    calc: {
+      svg: '<rect class="w dr" data-d=".1" data-t="1.2" x="330" y="190" width="420" height="680" rx="44"/>' +
+        '<rect class="g dr" data-d="1.0" data-t=".7" x="375" y="240" width="330" height="130" rx="16"/>' +
+        '<text class="fi" data-d="1.8" data-y="8" x="680" y="338" text-anchor="end" font-family="CG,serif" font-size="82" fill="' + IV + '">= ?</text>' +
+        '<circle class="fi" data-d="2.20" data-s=".2" cx="410" cy="450" r="32" fill="' + FA('.2') + '" stroke="' + IV + '" stroke-width="3"/>' +
+        '<circle class="fi" data-d="2.30" data-s=".2" cx="550" cy="450" r="32" fill="' + FA('.2') + '" stroke="' + IV + '" stroke-width="3"/>' +
+        '<circle class="fi" data-d="2.40" data-s=".2" cx="690" cy="450" r="32" fill="' + FA('.2') + '" stroke="' + IV + '" stroke-width="3"/>' +
+        '<circle class="fi" data-d="2.50" data-s=".2" cx="410" cy="550" r="32" fill="' + FA('.2') + '" stroke="' + IV + '" stroke-width="3"/>' +
+        '<circle class="fi" data-d="2.60" data-s=".2" cx="550" cy="550" r="32" fill="' + FA('.2') + '" stroke="' + IV + '" stroke-width="3"/>' +
+        '<circle class="fi" data-d="2.70" data-s=".2" cx="690" cy="550" r="32" fill="' + FA('.2') + '" stroke="' + IV + '" stroke-width="3"/>' +
+        '<circle class="fi" data-d="2.80" data-s=".2" cx="410" cy="650" r="32" fill="' + FA('.2') + '" stroke="' + IV + '" stroke-width="3"/>' +
+        '<circle class="fi" data-d="2.90" data-s=".2" cx="550" cy="650" r="32" fill="' + FA('.2') + '" stroke="' + IV + '" stroke-width="3"/>' +
+        '<circle class="fi" data-d="3.00" data-s=".2" cx="690" cy="650" r="32" fill="' + FA('.2') + '" stroke="' + IV + '" stroke-width="3"/>' +
+        '<circle class="fi" data-d="3.10" data-s=".2" cx="410" cy="750" r="32" fill="' + FA('.2') + '" stroke="' + IV + '" stroke-width="3"/>' +
+        '<circle class="fi" data-d="3.20" data-s=".2" cx="550" cy="750" r="32" fill="' + FA('.2') + '" stroke="' + IV + '" stroke-width="3"/>' +
+        '<circle id="eq" class="fi" data-d="3.4" data-s=".2" cx="690" cy="750" r="36" fill="' + GOLD + '"/>',
+      upd: function (root, u) {
+        var e = root.querySelector('#eq'); if (!e) return;
+        var k = u > 4.0 ? 1 + 0.12 * Math.sin((u - 4.0) * 4) : 1;
+        e.style.transform = 'scale(' + k + ')';
+      }
     }
   };
 })();
