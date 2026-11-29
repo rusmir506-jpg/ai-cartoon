@@ -190,6 +190,46 @@
         '<path class="w dr" data-d="3.4" data-t=".6" d="M495 661 H640"/>' +
         '<path class="g dr" data-d="4.0" data-t=".5" d="M406 662 l18 20 l34 -46"/>',
       upd: function () {}
+    },
+    plate: {
+      svg: '<circle class="w dr" data-d=".1" data-t="1.2" cx="540" cy="540" r="215"/>' +
+        '<circle class="g dr" data-d=".9" data-t="1.0" cx="540" cy="540" r="140"/>' +
+        '<path class="w dr" data-d="1.6" data-t=".9" d="M170 300 v130 q0 50 40 50 q40 0 40 -50 v-130 M210 300 v180 M210 480 V820"/>' +
+        '<path class="w dr" data-d="2.3" data-t=".9" d="M880 300 q70 90 0 230 V820"/>' +
+        '<text class="fi" data-d="3.3" data-y="8" x="540" y="930" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="64" fill="' + IV + '">один ресторан</text>' +
+        '<path class="g dr" data-d="4.1" data-t=".8" d="M300 990 H780"/>',
+      upd: function () {}
+    },
+    scale: {
+      svg: '<path class="w dr" data-d=".1" data-t=".9" d="M540 240 V820 M390 820 H690"/>' +
+        '<circle class="g dr" data-d=".9" data-t=".5" cx="540" cy="220" r="26"/>' +
+        '<g id="bm"><path class="w dr" data-d="1.2" data-t=".8" d="M240 340 H840 M240 340 L150 610 M240 340 L330 610 M840 340 L750 610 M840 340 L930 610"/>' +
+        '<path class="g dr" data-d="1.9" data-t=".9" d="M130 610 a110 110 0 0 0 220 0 Z M730 610 a110 110 0 0 0 220 0 Z"/></g>' +
+        '<text class="fi" data-d="3.0" data-y="8" x="240" y="780" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="56" fill="' + IV + '">отель</text>' +
+        '<text class="fi" data-d="3.4" data-y="8" x="840" y="780" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="56" fill="' + IV + '">город</text>',
+      upd: function (root, u) {
+        var t = out3((u - 2.6) / 1.4), a = -5 * Math.sin(Math.PI * t) + 0;
+        root.querySelector('#bm').setAttribute('transform', 'rotate(' + a + ' 540 340)');
+      }
+    },
+    clock: {
+      svg: '<circle class="w dr" data-d=".1" data-t="1.2" cx="540" cy="520" r="290"/>' +
+        '<path class="g dr" data-d="1.0" data-t=".8" d="M540 260 v36 M800 520 h-36 M540 780 v-36 M280 520 h36"/>' +
+        '<path class="w dr" data-d="1.8" data-t=".6" d="M540 520 L540 380"/>' +
+        '<g id="mh"><path class="g" d="M540 520 L540 320"/></g>' +
+        '<circle cx="540" cy="520" r="14" fill="' + GOLD + '"/>' +
+        '<text class="fi" data-d="2.6" data-y="8" x="540" y="900" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="58" fill="' + IV + '">завтрак · обед · ужин</text>',
+      upd: function (root, u) {
+        root.querySelector('#mh').setAttribute('transform', 'rotate(' + (u * 40) + ' 540 520)');
+      }
+    },
+    sun: {
+      svg: '<circle class="g dr" data-d=".1" data-t="1.0" cx="540" cy="400" r="120"/>' +
+        '<path class="g dr" data-d="1.0" data-t=".9" d="M540 220 v-60 M540 580 v60 M360 400 h-60 M720 400 h60 M413 273 l-42 -42 M667 527 l42 42 M667 273 l42 -42 M413 527 l-42 42"/>' +
+        '<path class="w dr" data-d="1.8" data-t="1.0" d="M160 760 q70 -60 140 0 t140 0 t140 0 t140 0 t140 0"/>' +
+        '<path class="w dr" data-d="2.4" data-t="1.0" d="M160 860 q70 -60 140 0 t140 0 t140 0 t140 0 t140 0"/>' +
+        '<path class="g dr" data-d="3.4" data-t=".6" d="M470 620 l50 50 l100 -120"/>',
+      upd: function () {}
     }
   };
 })();
