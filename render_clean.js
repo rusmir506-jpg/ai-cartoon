@@ -56,7 +56,7 @@ const logic = `
     TL.beats.forEach(function(b,i){
       var c=b.card||{}, d=document.createElement('div'); d.className='tx'; d.id='tx'+i; d.style.bottom=bot+'px';
       if(c.type==='cover'){
-        d.innerHTML='<div class="k">'+c.kick+'</div><div class="t" style="font-size:'+(tall?108:84)+'px;text-transform:uppercase;line-height:1.05">всё<br>включено</div><div class="rule"></div><div class="s" style="font-size:'+(tall?46:36)+'px">'+c.l2+'</div>';
+        d.innerHTML='<div class="k">'+c.kick+'</div><div class="t" style="font-size:'+(tall?108:84)+'px;text-transform:uppercase;line-height:1.05">'+c.l1.split(' ').join('<br>')+'</div><div class="rule"></div><div class="s" style="font-size:'+(tall?46:36)+'px">'+c.l2+'</div>';
       } else {
         d.innerHTML='<div class="k">'+c.n+' / 0'+(N-1)+'</div><div class="t" style="font-size:'+(tall?(c.name.length>12?84:96):70)+'px">'+c.name+'</div><div class="rule"></div><div class="s" style="font-size:'+(tall?36:28)+'px">'+c.sub+'</div>';
       }

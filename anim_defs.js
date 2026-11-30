@@ -312,6 +312,49 @@
         var k = Math.floor((u - 4.8) / 1.0) % 3, ph = ((u - 4.8) % 1.0);
         h.setAttribute('cx', 200 + 340 * k); h.setAttribute('r', 125 + 14 * ph); h.setAttribute('opacity', 0.8 * (1 - ph));
       }
+    },
+    pin: {
+      svg: '<path class="w dr" data-d=".1" data-t="1.2" d="M280 600 C210 520 180 470 180 420 A100 100 0 1 1 380 420 C380 470 350 520 280 600 Z"/>' +
+        '<circle class="g dr" data-d="1.2" data-t=".6" cx="280" cy="420" r="34"/>' +
+        '<circle class="fi" data-d="1.40" data-s=".2" cx="330" cy="640" r="9" fill="' + FA('.7') + '"/>' +
+        '<circle class="fi" data-d="1.55" data-s=".2" cx="396" cy="640" r="9" fill="' + FA('.7') + '"/>' +
+        '<circle class="fi" data-d="1.70" data-s=".2" cx="462" cy="640" r="9" fill="' + FA('.7') + '"/>' +
+        '<circle class="fi" data-d="1.85" data-s=".2" cx="528" cy="640" r="9" fill="' + FA('.7') + '"/>' +
+        '<circle class="fi" data-d="2.00" data-s=".2" cx="594" cy="640" r="9" fill="' + FA('.7') + '"/>' +
+        '<circle class="fi" data-d="2.15" data-s=".2" cx="660" cy="640" r="9" fill="' + FA('.7') + '"/>' +
+        '<circle class="fi" data-d="2.30" data-s=".2" cx="726" cy="640" r="9" fill="' + FA('.7') + '"/>' +
+        '<circle class="fi" data-d="2.45" data-s=".2" cx="792" cy="640" r="9" fill="' + FA('.7') + '"/>' +
+        '<path class="w dr" data-d="3.0" data-t=".9" d="M830 660 q35 -48 70 0 t70 0"/>' +
+        '<path class="g dr" data-d="3.5" data-t=".9" d="M830 710 q35 -48 70 0 t70 0"/>' +
+        '<text class="fi" data-d="3.9" data-y="8" x="540" y="820" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="46" fill="' + IV + '">сколько идти пешком</text>',
+      upd: function () {}
+    },
+    stars: {
+      svg: '<path class="w dr" data-d="0.20" data-t=".7" d="M190.0 308.0 L207.6 355.7 L258.5 357.8 L218.5 389.3 L232.3 438.2 L190.0 410.0 L147.7 438.2 L161.5 389.3 L121.5 357.8 L172.4 355.7 Z"/>' +
+        '<path class="w dr" data-d="0.55" data-t=".7" d="M365.0 308.0 L382.6 355.7 L433.5 357.8 L393.5 389.3 L407.3 438.2 L365.0 410.0 L322.7 438.2 L336.5 389.3 L296.5 357.8 L347.4 355.7 Z"/>' +
+        '<path class="w dr" data-d="0.90" data-t=".7" d="M540.0 308.0 L557.6 355.7 L608.5 357.8 L568.5 389.3 L582.3 438.2 L540.0 410.0 L497.7 438.2 L511.5 389.3 L471.5 357.8 L522.4 355.7 Z"/>' +
+        '<path class="w dr" data-d="1.25" data-t=".7" d="M715.0 308.0 L732.6 355.7 L783.5 357.8 L743.5 389.3 L757.3 438.2 L715.0 410.0 L672.7 438.2 L686.5 389.3 L646.5 357.8 L697.4 355.7 Z"/>' +
+        '<path class="g dr" data-d="1.60" data-t=".7" d="M890.0 308.0 L907.6 355.7 L958.5 357.8 L918.5 389.3 L932.3 438.2 L890.0 410.0 L847.7 438.2 L861.5 389.3 L821.5 357.8 L872.4 355.7 Z"/>' +
+        '<path class="g dr" data-d="2.4" data-t=".9" d="M150 640 H930"/>' +
+        '<circle class="fi" data-d="2.8" data-s=".2" cx="180" cy="640" r="12" fill="' + FA('.6') + '"/>' +
+        '<circle class="fi" data-d="3.0" data-s=".2" cx="470" cy="640" r="12" fill="' + FA('.6') + '"/>' +
+        '<circle class="fi" data-d="3.2" data-s=".2" cx="760" cy="640" r="12" fill="' + FA('.6') + '"/>' +
+        '<circle class="fi" data-d="3.4" data-s=".2" cx="900" cy="640" r="12" fill="' + GOLD + '"/>' +
+        '<circle class="g dr" data-d="3.8" data-t=".7" cx="830" cy="640" r="95"/>' +
+        '<text class="fi" data-d="3.0" data-y="8" x="180" y="730" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="40" fill="' + IV + '">давно</text>' +
+        '<text class="fi" data-d="4.2" data-y="8" x="830" y="800" text-anchor="middle" font-family="CG,serif" font-style="italic" font-size="42" fill="' + IV + '">последние месяцы</text>',
+      upd: function () {}
+    },
+    receipt: {
+      svg: '<path class="w dr" data-d=".1" data-t="1.4" d="M300 200 H780 V820 L740 795 L700 820 L660 795 L620 820 L580 795 L540 820 L500 795 L460 820 L420 795 L380 820 L340 795 L300 820 L300 820 Z"/>' +
+        '<text class="fi" data-d="1.0" data-y="8" x="350" y="330" font-family="CG,serif" font-size="44" fill="' + IV + '">номер</text>' +
+        '<text class="fi" data-d="1.8" data-y="8" x="350" y="450" font-family="CG,serif" font-size="44" fill="' + IV + '">завтрак</text>' +
+        '<text class="fi" data-d="2.6" data-y="8" x="350" y="570" font-family="CG,serif" font-size="44" fill="' + IV + '">налоги и сборы</text>' +
+        '<text class="fi" data-d="2.0" data-y="8" x="730" y="450" text-anchor="end" font-family="CG,serif" font-size="52" fill="' + GOLD + '">?</text>' +
+        '<text class="fi" data-d="2.8" data-y="8" x="730" y="570" text-anchor="end" font-family="CG,serif" font-size="52" fill="' + GOLD + '">?</text>' +
+        '<path class="g dr" data-d="3.4" data-t=".7" d="M350 650 H730"/>' +
+        '<text class="fi" data-d="3.9" data-y="8" x="350" y="730" font-family="CG,serif" font-size="46" fill="' + IV + '">итого</text>',
+      upd: function () {}
     }
   };
 })();
