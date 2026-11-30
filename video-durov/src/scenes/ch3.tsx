@@ -12,7 +12,7 @@ export const FsbRequest: React.FC = () => {
     <AbsoluteFill>
       <Abs x={540} y={480}><Pop at={cue("словам", 40)}><Label size={26} color={C.dim}>ПО СЛОВАМ ДУРОВА</Label></Pop></Abs>
       <Abs x={540} y={860}>
-        <Pop at={req - 10} y={80}>
+        <Pop at={Math.min(req - 10, 36)} y={80}>
           <DocSheet title="ЗАПРОС" lines={4} w={660}>
             <div style={{ fontFamily: F.mono, fontSize: 26, color: "#1b2250", lineHeight: 1.6 }}>
               <div>ОТ: <b>ФСБ</b></div>
