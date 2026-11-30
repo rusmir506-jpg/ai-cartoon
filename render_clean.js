@@ -58,7 +58,7 @@ const logic = `
       if(c.type==='cover'){
         d.innerHTML='<div class="k">'+c.kick+'</div><div class="t" style="font-size:'+(tall?108:84)+'px;text-transform:uppercase;line-height:1.05">'+c.l1.split(' ').join('<br>')+'</div><div class="rule"></div><div class="s" style="font-size:'+(tall?46:36)+'px">'+c.l2+'</div>';
       } else {
-        d.innerHTML='<div class="k">'+c.n+' / 0'+(N-1)+'</div><div class="t" style="font-size:'+(tall?(c.name.length>12?84:96):70)+'px">'+c.name+'</div><div class="rule"></div><div class="s" style="font-size:'+(tall?36:28)+'px">'+c.sub+'</div>'+(c.air!==undefined?'<div class="s" style="font-size:'+(tall?40:30)+'px;margin-top:18px;color:#F5F3EE">днём +'+c.air+'°'+(c.water!==undefined?' · вода +'+c.water+'°':'')+'</div>':'');
+        d.innerHTML='<div class="k">'+c.n+' / 0'+(N-1)+'</div><div class="t" style="font-size:'+(tall?(c.name.length>12?84:96):70)+'px">'+c.name+'</div><div class="rule"></div><div class="s" style="font-size:'+(tall?36:28)+'px">'+c.sub+'</div>'+(c.note?'<div class="s" style="font-size:'+(tall?34:26)+'px;margin-top:16px;color:#F5F3EE">'+c.note+'</div>':'')+(c.air!==undefined?'<div class="s" style="font-size:'+(tall?40:30)+'px;margin-top:18px;color:#F5F3EE">днём +'+c.air+'°'+(c.water!==undefined?' · вода +'+c.water+'°':'')+'</div>':'');
       }
       stage.appendChild(d);
       if(c.anim&&window.ANIM[c.anim]){
