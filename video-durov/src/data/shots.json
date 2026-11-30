@@ -1,0 +1,38 @@
+[
+ {"id":"h1","seg":"hook","cue":"против","scene":"TwoCases","sfx":[["boom","против"],["stamp","двух"],["stamp","странах"]]},
+ {"id":"h2","seg":"hook","cue":"его","scene":"BillionUsers","sfx":[["whoosh","его"],["cash","миллиарда"]]},
+ {"id":"h3","seg":"hook","cue":"а","scene":"Refusal","sfx":[["whoosh","а"],["glitch","потерял"],["stamp","отказался"]]},
+ {"id":"h4","seg":"hook","cue":"это","scene":"Title","sfx":[["riser","павла"],["impact","павла"]]},
+
+ {"id":"c1","seg":"ch1","cue":"ленинград","scene":"MapLeningrad","chapter":[1,"НАЧАЛО"],"sfx":[["whoosh","ленинград"],["pop","восемьдесят"]]},
+ {"id":"c2","seg":"ch1","cue":"детство","scene":"MapTurin","sfx":[["whoosh","детство"],["pop","турине"],["click","отец"]]},
+ {"id":"c3","seg":"ch1","cue":"потом","scene":"University","sfx":[["whoosh","потом"],["pop","филфак"],["stamp","красный"]]},
+
+ {"id":"d1","seg":"ch2","cue":"осень","scene":"Year2006","chapter":[2,"ВКОНТАКТЕ"],"sfx":[["boom","осень"]]},
+ {"id":"d2","seg":"ch2","cue":"вместе","scene":"Brothers","sfx":[["whoosh","вместе"],["pop","николаем"],["notify","запускает"]]},
+ {"id":"d3","seg":"ch2","cue":"через","scene":"Biggest","sfx":[["whoosh","через"],["pop","крупнейшая"]]},
+ {"id":"d4","seg":"ch2","cue":"в","scene":"PaperPlanes","sfx":[["whoosh","в"],["swoosh","бросает"],["cash","самолётики"],["cash","пятитысячных"]]},
+
+ {"id":"e1","seg":"ch3","cue":"декабрь","scene":"FsbRequest","chapter":[3,"ОТКАЗ"],"mood":"red","sfx":[["impact","декабрь"],["notify","требует"],["click","евромайдана"]]},
+ {"id":"e2","seg":"ch3","cue":"он","scene":"Refuse","sfx":[["stamp","отказывается"]]},
+ {"id":"e3","seg":"ch3","cue":"весной","scene":"LostCompany","sfx":[["whoosh","весной"],["glitch","доли"],["stamp","гендиректора"]]},
+ {"id":"e4","seg":"ch3","cue":"он","n":2,"scene":"Departure","sfx":[["tick","он"],["tick","уезжает"],["swoosh","россии"]]},
+
+ {"id":"f1","seg":"ch4","cue":"ещё","scene":"TgLaunch","chapter":[4,"TELEGRAM"],"sfx":[["boom","ещё"],["notify","запустили"]]},
+ {"id":"f2","seg":"ch4","cue":"логотип","scene":"PlaneLogo","sfx":[["whoosh","логотип"],["swoosh","самолётик"]]},
+ {"id":"f3","seg":"ch4","cue":"в","n":2,"scene":"Block","sfx":[["whoosh","в"],["glitch","блокирует"],["stamp","сдаётся"]]},
+ {"id":"f4","seg":"ch4","cue":"криптопроект","scene":"TonIco","sfx":[["whoosh","криптопроект"],["cash","миллиард"],["stamp","останавливает"]]},
+
+ {"id":"g1","seg":"ch5","cue":"штаб","scene":"MapDubai","chapter":[5,"МИЛЛИАРД"],"sfx":[["boom","штаб"],["pop","дубае"]]},
+ {"id":"g2","seg":"ch5","cue":"паспорта","scene":"Passports","sfx":[["whoosh","паспорта"],["pop","сент-китс"],["pop","эмираты"],["pop","франция"]]},
+ {"id":"g3","seg":"ch5","cue":"telegram","scene":"Profit","sfx":[["whoosh","telegram"],["cash","прибыль"]]},
+ {"id":"g4","seg":"ch5","cue":"а","scene":"Billion","sfx":[["whoosh","а"],["impact","миллиард"]]},
+ {"id":"g5","seg":"ch5","cue":"forbes","scene":"Wealth","sfx":[["whoosh","forbes"],["cash","пятнадцать"]]},
+
+ {"id":"k1","seg":"ch6","cue":"но","scene":"Arrest","chapter":[6,"ЛЕ БУРЖЕ"],"mood":"red","sfx":[["impact","но"],["swoosh","задерживают"],["stamp","бурже"]]},
+ {"id":"k2","seg":"ch6","cue":"двенадцать","scene":"Charges","sfx":[["whoosh","двенадцать"],["cash","пять"]]},
+ {"id":"k3","seg":"ch6","cue":"ограничения","scene":"Restrictions","sfx":[["whoosh","ограничения"],["tick","пятнадцать"],["click","следствие"]]},
+ {"id":"k4","seg":"ch6","cue":"летом","scene":"Wanted","sfx":[["impact","летом"],["glitch","терроризму"],["stamp","розыск"]]},
+ {"id":"k5","seg":"ch6","cue":"вину","scene":"Denies","sfx":[["whoosh","вину"],["stamp","признаёт"]]},
+ {"id":"k6","seg":"ch6","cue":"одни","scene":"Finale","sfx":[["whoosh","одни"],["swoosh","другие"],["riser","нет"],["impact","нет"]]}
+]

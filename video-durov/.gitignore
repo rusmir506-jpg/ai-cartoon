@@ -1,0 +1,11 @@
+node_modules/
+out/*
+!out/durov_documentary.mp4
+script/vo_track.npy
+script/premaster.wav
+__pycache__/
+!out/cover.png
+!out/cover.jpg
+node_modules
+!out/cover.png
+!out/cover.jpg
