@@ -58,7 +58,7 @@ const logic = `
       if(c.type==='cover'){
         d.innerHTML='<div class="k">'+c.kick+'</div><div class="t" style="font-size:'+(tall?108:84)+'px;text-transform:uppercase;line-height:1.05">'+c.l1.split(' ').join('<br>')+'</div><div class="rule"></div><div class="s" style="font-size:'+(tall?46:36)+'px">'+c.l2+'</div>';
       } else {
-        d.innerHTML='<div class="k">'+c.n+' / 0'+(N-1)+'</div><div class="t" style="font-size:'+(tall?(c.name.length>12?84:96):70)+'px">'+c.name+'</div><div class="rule"></div><div class="s" style="font-size:'+(tall?36:28)+'px">'+c.sub+'</div>';
+        d.innerHTML='<div class="k">'+c.n+' / 0'+(N-1)+'</div><div class="t" style="font-size:'+(tall?(c.name.length>12?84:96):70)+'px">'+c.name+'</div><div class="rule"></div><div class="s" style="font-size:'+(tall?36:28)+'px">'+c.sub+'</div>'+(c.air!==undefined?'<div class="s" style="font-size:'+(tall?40:30)+'px;margin-top:18px;color:#F5F3EE">днём +'+c.air+'° · вода +'+c.water+'°</div>':'');
       }
       stage.appendChild(d);
       if(c.anim&&window.ANIM[c.anim]){
@@ -82,7 +82,7 @@ const logic = `
       el.firstChild.style.transform='scale('+(1+0.12*sm(p))+')';
     });
     var dm=document.getElementById('dim'), dcur=0; TL.beats.forEach(function(b,i){ if(t>=b.t0-0.001) dcur=i; });
-    dm.style.opacity=dcur>=1?(force?1:o3((t-TL.beats[1].t0)/0.7)):0;
+    var db=TL.beats[dcur]||{}; dm.style.opacity=(db.card&&db.card.anim)?(force?1:o3((t-db.t0)/0.7)):0;
     var cur=0; TL.beats.forEach(function(b,i){ if(t>=b.t0-0.001) cur=i; });
     var bars=document.querySelectorAll('#bar i b');
     bars.forEach(function(x,i){ var b=TL.beats[i+1]; if(!b){return;} var nx=(i+2<N)?TL.beats[i+2].t0:E; x.style.width=(force?(i+1<=cur?100:0):100*(i+1<cur?1:(i+1===cur?clamp((t-b.t0)/(nx-b.t0)):0)))+'%'; });

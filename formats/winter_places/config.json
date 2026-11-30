@@ -1,0 +1,142 @@
+{
+  "name": "winter_places",
+  "renderer": "render_clean.js",
+  "style": "clean",
+  "hud": false,
+  "voice": "FGY2WhTYpPnrIDTdsKH5",
+  "model": "eleven_v3",
+  "music_script": "make_music3.py",
+  "vo_delay": 0.25,
+  "beats": [
+    {
+      "text": "Где зимой тепло? Четыре места.",
+      "scene": "card",
+      "card": {
+        "type": "cover",
+        "kick": "где зимой",
+        "l1": "ТЕПЛО",
+        "l2": "четыре места на зиму",
+        "sub": ""
+      },
+      "photos": [
+        {
+          "img": "footage/budget/palms_path.jpg",
+          "move": [
+            0.5,
+            0.5,
+            1.0,
+            0.5,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Первое: Фукуок, Вьетнам. Днём около тридцати градусов, вода двадцать восемь.",
+      "scene": "card",
+      "card": {
+        "type": "place",
+        "n": "01",
+        "name": "Фукуок",
+        "sub": "Вьетнам · сухой сезон",
+        "air": 30,
+        "water": 28
+      },
+      "photos": [
+        {
+          "img": "footage/budget/vietnam_pool.jpg",
+          "move": [
+            0.5,
+            0.5,
+            1.0,
+            0.5,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Второе: Гоа, Индия. Днём около тридцати двух, вода двадцать восемь.",
+      "scene": "card",
+      "card": {
+        "type": "place",
+        "n": "02",
+        "name": "Гоа",
+        "sub": "Индия · пик сезона, людно",
+        "air": 32,
+        "water": 28
+      },
+      "photos": [
+        {
+          "img": "footage/budget/goa_sunset_pool.jpg",
+          "move": [
+            0.5,
+            0.5,
+            1.0,
+            0.5,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Третье: Шарм-эль-Шейх, Египет. Днём около двадцати двух, зато вода двадцать пять.",
+      "scene": "card",
+      "card": {
+        "type": "place",
+        "n": "03",
+        "name": "Шарм-эль-Шейх",
+        "sub": "Египет · море для купания",
+        "air": 22,
+        "water": 25
+      },
+      "photos": [
+        {
+          "img": "footage/budget/egypt_beach.jpg",
+          "move": [
+            0.5,
+            0.5,
+            1.0,
+            0.5,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Четвёртое: Кох Ронг, Камбоджа. Днём около двадцати восьми, вода двадцать девять.",
+      "scene": "card",
+      "card": {
+        "type": "place",
+        "n": "04",
+        "name": "Кох Ронг",
+        "sub": "Камбоджа · спокойное море",
+        "air": 28,
+        "water": 29
+      },
+      "photos": [
+        {
+          "img": "footage/budget/cambodia_swing.jpg",
+          "move": [
+            0.5,
+            0.5,
+            1.0,
+            0.5,
+            0.5,
+            1.0
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Подписывайся, чтобы не пропустить новые идеи, куда ехать.",
+      "end": true
+    }
+  ],
+  "end_tag": "Подписывайся,<br>чтобы не пропустить<br>новые идеи",
+  "bg": "footage/budget/palms_path.jpg"
+}
