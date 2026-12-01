@@ -27,6 +27,9 @@
         var lets = c.l1.split('').map(function (ch, k) { return '<span class="lt" id="lt' + i + '_' + k + '">' + ch + '</span>'; }).join('');
         h += '<div class="blk" style="top:700px;text-align:center"><div class="cg it kick" id="a' + i + '">' + c.kick + '</div><div class="os big" id="b' + i + '" style="font-size:' + Math.min(400, Math.floor(900 / (c.l1.length * 0.68))) + 'px;letter-spacing:.06em;opacity:1">' + lets + '</div><div class="os mid" id="c' + i + '" style="font-size:' + Math.min(150, Math.floor(900 / (c.l2.length * 0.8))) + 'px;letter-spacing:.1em">' + c.l2 + '</div><div class="mt cap" id="d' + i + '">' + c.sub + '</div></div>';
       } else
+      if (c.variant === 'frame') {
+        h += '<div class="frm"></div><div class="fcv"><div class="fk mt" id="a' + i + '">' + c.kick + '</div><div class="fl1 cg it" id="b' + i + '" style="font-size:' + Math.min(250, Math.floor(860 / (c.l1.length * 0.4))) + 'px">' + c.l1 + '</div><div class="fl2 cg it" id="c' + i + '">' + c.l2 + '</div><div class="fd mt" id="d' + i + '"><i></i><span>' + c.sub + '</span><i></i></div></div>';
+      } else
       h += '<div class="blk" style="top:740px"><div class="cg it" id="a' + i + '">' + c.kick + '</div><div class="os big" id="b' + i + '" style="font-size:' + (c.l1.length > 8 ? 176 : (c.l1.length > 7 ? 196 : (c.l1.length > 6 ? 232 : 300))) + 'px">' + c.l1 + '</div><div class="os mid" id="c' + i + '">' + c.l2 + '</div><div class="mt cap" id="d' + i + '">' + c.sub + '</div></div>';
     } else if (c.type === 'place') {
       h += '<div class="blk" style="top:930px"><div class="cg num" id="n' + i + '">' + c.n + '</div><div class="clip"><div class="os name" id="nm' + i + '" style="font-size:' + (c.name.length > 11 ? 104 : 136) + 'px">' + c.name + '</div></div><div class="mt sub" id="sb' + i + '">' + c.sub + '</div><div class="rule" id="ru' + i + '"></div>' +

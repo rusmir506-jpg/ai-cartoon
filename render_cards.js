@@ -16,6 +16,15 @@ const notesFonts = ff('MS', 'marck-script', 400);
 const greekFonts = ff('FR', 'forum', 400) + ff('TS', 'tenor-sans', 400);
 const LOGO = 'file://' + path.resolve(__dirname, 'assets/invoyage_logo.jpg');
 const css = `*{margin:0;padding:0;box-sizing:border-box}
+.frm{position:absolute;left:48px;right:48px;top:48px;bottom:48px;border:2px solid rgba(255,255,255,.82);z-index:3;pointer-events:none}
+.fcv{position:absolute;left:0;right:0;top:0;bottom:0;z-index:4;text-align:center;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.55)}
+.fk{position:absolute;left:50%;top:128px;transform:translateX(-50%);white-space:nowrap;font-size:26px!important;line-height:1!important;letter-spacing:.5em;text-transform:uppercase;padding:18px 20px 18px 34px;border:1.5px solid rgba(255,255,255,.85);border-radius:60px;font-weight:500}
+.fl1{position:absolute;left:0;right:0;top:1040px;line-height:1;font-weight:500;letter-spacing:-.01em;white-space:nowrap}
+.fl2{position:absolute;left:0;right:0;top:1290px;font-size:78px;line-height:1;font-weight:500}
+.fd{position:absolute;left:96px;right:96px;top:1470px;display:flex;align-items:center;gap:30px;font-size:30px;letter-spacing:.5em;text-transform:uppercase;font-weight:500}
+.fd i{flex:1;height:1.5px;background:rgba(255,255,255,.8)}
+.fd span{margin-right:-.5em}
+
 html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
 .cg{font-family:CG,serif}.os{font-family:OS,sans-serif}.mt{font-family:MT,sans-serif}.it{font-style:italic}
 .sc{position:absolute;inset:0;overflow:hidden;background:#0b1a22;display:none}

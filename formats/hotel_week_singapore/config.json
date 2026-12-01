@@ -14,20 +14,21 @@
       "card": {
         "type": "cover",
         "kick": "отель недели",
-        "l1": "PARKROYAL",
-        "l2": "СИНГАПУР",
-        "sub": "Collection Pickering"
+        "l1": "Parkroyal",
+        "l2": "Collection Pickering",
+        "sub": "Сингапур",
+        "variant": "frame"
       },
       "photos": [
         {
-          "img": "footage/singapore/cover_walkway.jpg",
+          "img": "footage/singapore/03_night_underside.jpg",
           "move": [
             0.5,
             0.5,
             1.0,
             0.5,
             0.5,
-            1.08
+            1.1
           ]
         }
       ]
@@ -43,15 +44,8 @@
       },
       "photos": [
         {
-          "img": "footage/singapore/03_night_underside.jpg",
-          "move": [
-            0.5,
-            0.5,
-            1.0,
-            0.5,
-            0.5,
-            1.1
-          ]
+          "video": "footage/singapore/v7_walkway.mov",
+          "start": 0
         },
         {
           "video": "footage/singapore/v5_tree.mov",
