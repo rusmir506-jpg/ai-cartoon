@@ -18,6 +18,9 @@ Names: `batchN_NN.jpg` = Nth photo of batch N, in the order sent. Contents, so y
 ## 2026-11-30 (1 photo)
 `israel_beach.jpg` = cloudy beach in Israel with a kite and small distant swimmers (safe to use).
 
+## 2026-12-01 (1 photo)
+`dubai_pool_night.jpg` = hotel pool with lit palms at night, Dubai (clean, safe to use).
+
 ## Before using a photo in a video
 - Skip frames with readable car plates, names on receipts or cups, and recognisable people.
 - Photos that look AI-generated should not be used if the video claims "real photos".
