@@ -24,6 +24,7 @@ Names: `batchN_NN.jpg` = Nth photo of batch N, in the order sent. Contents, so y
 ## 2026-12-01 trips (10 collages, 30 photos)
 `collages/trip_NN.jpg` are the originals (3 photos stacked), `slices/NN_k.jpg` are the single photos (k = top, middle, bottom). Places (city guessed from the photos, owner to confirm marked with ?):
 01 Riviera Maya, Mexico? (flamingos, cenote boat, beach; a woman with a cap in 01_3); 02 Alanya, Turkey? (night beach, aquarium restaurant, castle hill at dusk); 03 Singapore (WeWork, South Bridge Rd, Starbucks); 04 Kuala Lumpur, Malaysia; 05 Tbilisi, Georgia? (a person from behind in 05_1, lit street, glass tower); 06 Dubai, UAE (Burj Khalifa, car interior, Atlantis The Royal); 07 Saint-Tropez, France (beach, harbour with a car plate, restaurant with people); 08 Paris, France (Eiffel picnic with people, Starbucks, terrace); 09 Cologne, Germany (cathedral, Starbucks, "I love Koln" sign); 10 Nuremberg, Germany (river, half-timbered street, drinks).
+11 Phuket, Thailand (beach with boats, a Tiffany & Co bag on a balcony, limestone bay); 12 Tel Aviv, Israel (stormy beach with a kite, towers at night, glass towers).
 Slices are small (720x421 or 1179x693): use as a band or small element, not full-bleed 9:16.
 
 ## Before using a photo in a video

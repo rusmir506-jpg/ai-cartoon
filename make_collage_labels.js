@@ -11,7 +11,8 @@ const face = (fam, file, w, st = 'normal') => ['cyrillic', 'latin'].map(s =>
 const flag = e => 'file://' + path.resolve(__dirname, 'assets/flags', [...e].map(c => c.codePointAt(0).toString(16)).join('-') + '.png');
 const places = [['ривьера_майя', 'Ривьера-Майя', 'Мексика', '🇲🇽'], ['аланья', 'Аланья', 'Турция', '🇹🇷'], ['сингапур', 'Сингапур', '', '🇸🇬'],
   ['куала_лумпур', 'Куала-Лумпур', 'Малайзия', '🇲🇾'], ['тбилиси', 'Тбилиси', 'Грузия', '🇬🇪'], ['дубай', 'Дубай', 'ОАЭ', '🇦🇪'],
-  ['сен_тропе', 'Сен-Тропе', 'Франция', '🇫🇷'], ['париж', 'Париж', 'Франция', '🇫🇷'], ['кёльн', 'Кёльн', 'Германия', '🇩🇪'], ['нюрнберг', 'Нюрнберг', 'Германия', '🇩🇪']];
+  ['сен_тропе', 'Сен-Тропе', 'Франция', '🇫🇷'], ['париж', 'Париж', 'Франция', '🇫🇷'], ['кёльн', 'Кёльн', 'Германия', '🇩🇪'], ['нюрнберг', 'Нюрнберг', 'Германия', '🇩🇪'],
+  ['пхукет', 'Пхукет', 'Таиланд', '🇹🇭'], ['тель_авив', 'Тель-Авив', 'Израиль', '🇮🇱']];
 const CSS = `${face('CG', 'cormorant-garamond', 500, 'italic')}${face('TS', 'tenor-sans', 400)}
 *{margin:0;padding:0;box-sizing:border-box}
 html,body{width:1080px;height:1920px;overflow:hidden;background:#000}
@@ -34,7 +35,7 @@ const extras = [['тель_авив', 'Тель-Авив', 'Израиль', '�
         `<div class="txt"><div class="city">${city}</div><div class="rule"></div><div class="country">${country}</div><img class="flag" src="${flag(fl)}"></div>`);
       await p.goto('file://' + tmp); await p.evaluate(() => document.fonts.ready);
       await p.waitForFunction(() => [...document.images].every(x => x.complete)); await p.waitForTimeout(150);
-      await p.screenshot({ path: `${OUT}/11_${slug}.jpg`, type: 'jpeg', quality: 94 }); await p.close();
+      await p.screenshot({ path: `${OUT}/single_${slug}.jpg`, type: 'jpeg', quality: 94 }); await p.close();
     }
     fs.unlinkSync(tmp); await b.close(); return;
   }
