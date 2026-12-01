@@ -1,0 +1,26 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Лист серии 5</title>
+<style>html,body{margin:0;background:#07090d}</style>
+<script src="../../ep01/art/assets.js"></script><script src="../../ep02/art/assets2.js"></script><script src="../../ep03/art/assets3.js"></script><script src="../../ep04/art/assets4.js"></script><script src="assets5.js"></script></head>
+<body><div id="out"></div><script>
+const W = 1600, H = 1600;
+const label = (x, y, t, s = 22, c = '#e9e4d8', w = 700) => `<text x="${x}" y="${y}" fill="${c}" font-family="Inter" font-weight="${w}" font-size="${s}" text-anchor="middle">${t}</text>`;
+const panel = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="#0e141a" stroke="#1d2730" stroke-width="2"/>`;
+const at = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
+const sub = (x, y, t) => label(x, y, t, 18, '#8a98a3', 600);
+const thumb = (x, y, inner, name, s = .2) => `<g transform="translate(${x} ${y})"><svg width="${1080 * s}" height="${1920 * s}" viewBox="0 0 1080 1920">${inner}</svg><rect width="${1080 * s}" height="${1920 * s}" fill="none" stroke="#2a3540" stroke-width="2"/></g>${label(x + 1080 * s / 2, y + 1920 * s + 26, name, 18)}`;
+globalThis.__T = .4;
+document.getElementById('out').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${defsCommon}
+<rect width="${W}" height="${H}" fill="#07090d"/>
+${label(W / 2, 64, 'ГИГАНТСКИЕ МУТАНТЫ', 52, '#c8ff6e', 900)}${label(W / 2, 104, 'Серия 5 «Запись» · новое', 24, '#8a98a3', 600)}
+${panel(30, 140, 760, 600)}${label(410, 182, 'ЛЮДИ ВЕРШИНИНА · серые плащи, респираторы', 24)}
+${at(170, 690, .85, agent())}${at(410, 690, .85, agent({ pose: { armR: -50, head: 8 }, light: 1 }))}${at(650, 690, .85, agent({ pose: { legL: 18, legR: -18, armL: -10, armR: 10 } }))}
+${sub(170, 725, 'стоит')}${sub(410, 725, 'фонарь на маске')}${sub(650, 725, 'идёт')}
+${panel(810, 140, 760, 600)}${label(1190, 182, 'ТЕЛЕФОН — ПРЕДАТЕЛЬ И ПРИМАНКА', 24)}
+${at(980, 440, .45, phoneRec(.4, .6))}${sub(980, 725, 'диктофон: колыбельная')}
+<g transform="translate(1340 470)">${phoneWhisper(.4, 1)}</g><g transform="translate(1340 470) scale(.22)">${phoneSMS(1, 1)}</g>${sub(1340, 725, '«твой телефон шепчет»')}
+${panel(30, 760, 1540, 330)}${label(800, 802, 'МУСОРОВОЗ В ПЯТЬ УТРА', 24)}
+${at(800, 1050, .6, garbageTruck(1))}
+${label(W / 2, 1135, 'НОВЫЕ ФОНЫ (кадр 9:16)', 24)}
+${thumb(370, 1150, bgGarages(), 'Гаражи ночью')}${thumb(600, 1150, bgBoiler({ fl: .7 }), 'Котельная, фары в окне')}${thumb(830, 1150, bgHighway() + `<g transform="translate(560 1080) scale(.12)">${giant({ rise: 1 })}</g>`, 'Трасса на рассвете')}
+</svg>`;
+</script></body></html>
