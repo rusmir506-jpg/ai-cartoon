@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Обложка 5</title>
+<style>html,body{margin:0;background:#000}</style>
+<script src="../../ep01/art/assets.js"></script><script src="../../ep02/art/assets2.js"></script><script src="../../ep03/art/assets3.js"></script><script src="../../ep04/art/assets4.js"></script><script src="assets5.js"></script><script src="words.js"></script><script src="anim5.js"></script></head>
+<body><div id="v"></div><script>
+const t = 1.1; globalThis.__T = t;
+const T = (y, txt, size, fill) => `<text x="540" y="${y}" text-anchor="middle" font-family="Inter" font-weight="900" font-size="${size}" fill="${fill}" stroke="#000" stroke-width="${size * .16}" stroke-linejoin="round" paint-order="stroke">${txt}</text>`;
+document.getElementById('v').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">${defsCommon}<defs>${SIL}
+  <linearGradient id="topfade" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#000" stop-opacity=".9"/><stop offset="1" stop-color="#000" stop-opacity="0"/></linearGradient></defs>
+  ${bgGarages()}<rect width="1080" height="1920" fill="#000" opacity=".35"/>${glare(540, 1100, 1.2)}
+  ${at(260, 1500, .75, agent({ light: 1 }))}${at(540, 1450, .7, agent({ light: 1 }))}${at(820, 1500, .75, agent({ light: 1 }))}
+  ${at(300, 2180, 2.6, asya({ face: 'scared', hard: 2.85, torch: false, green: 1 }))}
+  <g transform="translate(790 1330)">${phoneWhisper(t, 1)}</g><g transform="translate(790 1330) scale(.42) rotate(8)">${phoneSMS(1, 1)}</g>
+  <rect width="1080" height="640" fill="url(#topfade)"/><rect width="1080" height="1920" fill="url(#vignette)"/>
+  ${T(230, 'ГИГАНТСКИЕ', 128, PAL.eye)}${T(365, 'МУТАНТЫ', 128, PAL.eye)}
+  <rect x="290" y="410" width="500" height="78" rx="14" fill="${PAL.red}"/>
+  <text x="540" y="466" text-anchor="middle" font-family="Inter" font-weight="900" font-size="46" fill="#fff">СЕРИЯ 5 · ЗАПИСЬ</text>
+  ${T(730, 'ТВОЙ ТЕЛЕФОН', 100, '#ffffff')}${T(845, 'ШЕПЧЕТ', 100, PAL.red)}
+</svg>`;
+</script></body></html>
