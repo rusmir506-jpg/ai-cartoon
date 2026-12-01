@@ -20,14 +20,14 @@
       },
       "photos": [
         {
-          "img": "footage/singapore/01_facade.jpg",
+          "img": "footage/singapore/cover_walkway.jpg",
           "move": [
             0.5,
-            0.7,
+            0.5,
             1.0,
             0.5,
-            0.35,
-            1.1
+            0.5,
+            1.08
           ]
         }
       ]
@@ -46,15 +46,15 @@
           "img": "footage/singapore/03_night_underside.jpg",
           "move": [
             0.5,
-            0.55,
+            0.5,
             1.0,
             0.5,
             0.5,
-            1.12
+            1.1
           ]
         },
         {
-          "video": "footage/singapore/v7_walkway.mov",
+          "video": "footage/singapore/v5_tree.mov",
           "start": 0
         }
       ]
