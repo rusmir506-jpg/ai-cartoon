@@ -23,8 +23,21 @@ img.ph{position:absolute;left:0;top:0;width:1080px;height:1920px}
 .rule{width:84px;height:2px;background:rgba(245,243,238,.9);margin:22px auto 20px}
 .country{font:400 46px/1 TS;letter-spacing:.2em;text-transform:uppercase;margin-right:-.2em}
 .flag{display:block;width:72px;height:72px;margin:22px auto 0}`;
+const extras = [['тель_авив', 'Тель-Авив', 'Израиль', '🇮🇱', 'library/2026-11-30/israel_beach.jpg', 1080, 1440]];
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
+  if (process.argv[3] === 'extras') {
+    const b = await chromium.launch(), tmp = path.join(OUT, '_c.html');
+    for (const [slug, city, country, fl, file, W, H] of extras) {
+      const p = await b.newPage({ viewport: { width: W, height: H } });
+      fs.writeFileSync(tmp, `<meta charset="utf-8"><style>${CSS}html,body{width:${W}px;height:${H}px}img.ph,.sh{width:${W}px;height:${H}px}.txt{top:${H / 2}px}</style><img class="ph" src="file://${path.resolve(__dirname, file)}"><div class="sh"></div><div class="wm">InVoyage</div>` +
+        `<div class="txt"><div class="city">${city}</div><div class="rule"></div><div class="country">${country}</div><img class="flag" src="${flag(fl)}"></div>`);
+      await p.goto('file://' + tmp); await p.evaluate(() => document.fonts.ready);
+      await p.waitForFunction(() => [...document.images].every(x => x.complete)); await p.waitForTimeout(150);
+      await p.screenshot({ path: `${OUT}/11_${slug}.jpg`, type: 'jpeg', quality: 94 }); await p.close();
+    }
+    fs.unlinkSync(tmp); await b.close(); return;
+  }
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } }), tmp = path.join(OUT, '_c.html');
   for (let i = 0; i < places.length; i++) {
     const [slug, city, country, fl] = places[i], n = String(i + 1).padStart(2, '0');
