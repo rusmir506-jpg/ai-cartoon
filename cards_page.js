@@ -28,7 +28,7 @@
         h += '<div class="blk" style="top:700px;text-align:center"><div class="cg it kick" id="a' + i + '">' + c.kick + '</div><div class="os big" id="b' + i + '" style="font-size:' + Math.min(400, Math.floor(900 / (c.l1.length * 0.68))) + 'px;letter-spacing:.06em;opacity:1">' + lets + '</div><div class="os mid" id="c' + i + '" style="font-size:' + Math.min(150, Math.floor(900 / (c.l2.length * 0.8))) + 'px;letter-spacing:.1em">' + c.l2 + '</div><div class="mt cap" id="d' + i + '">' + c.sub + '</div></div>';
       } else
       if (c.variant === 'frame') {
-        h += '<div class="frm"></div><div class="fcv"><div class="fk mt" id="a' + i + '">' + c.kick + '</div><div class="fl1 cg it" id="b' + i + '" style="font-size:' + Math.min(250, Math.floor(860 / (c.l1.length * 0.4))) + 'px">' + c.l1 + '</div><div class="fl2 cg it" id="c' + i + '">' + c.l2 + '</div><div class="fd mt" id="d' + i + '"><i></i><span>' + c.sub + '</span><i></i></div></div>';
+        h += '<div class="frm"></div><div class="fcv"><div class="fk cg it" id="a' + i + '">' + c.kick + '</div><svg class="bd" id="e' + i + '" viewBox="0 0 260 260" width="250" height="250"><g id="bd' + i + '" style="transform-origin:130px 130px"><circle cx="130" cy="130" r="124" fill="rgba(8,12,16,.28)" stroke="rgba(255,255,255,.85)" stroke-width="1.5"/><path id="cp' + i + '" d="M130,130 m-98,0 a98,98 0 1,1 196,0 a98,98 0 1,1 -196,0" fill="none"/><text style="font-family:MT,sans-serif;font-size:21px;font-weight:500;fill:#fff;letter-spacing:.2em"><textPath href="#cp' + i + '" textLength="610" lengthAdjust="spacing">КАЖДУЮ СРЕДУ · НОВЫЙ ОТЕЛЬ · </textPath></text></g><path d="M130 96 L137 123 L164 130 L137 137 L130 164 L123 137 L96 130 L123 123 Z" fill="#fff"/></svg><div class="fl1 cg it" id="b' + i + '" style="font-size:' + Math.min(250, Math.floor(860 / (c.l1.length * 0.4))) + 'px">' + c.l1 + '</div><div class="fl2 cg it" id="c' + i + '">' + c.l2 + '</div><div class="fd mt" id="d' + i + '"><i></i><span>' + c.sub + '</span><i></i></div></div>';
       } else
       h += '<div class="blk" style="top:740px"><div class="cg it" id="a' + i + '">' + c.kick + '</div><div class="os big" id="b' + i + '" style="font-size:' + (c.l1.length > 8 ? 176 : (c.l1.length > 7 ? 196 : (c.l1.length > 6 ? 232 : 300))) + 'px">' + c.l1 + '</div><div class="os mid" id="c' + i + '">' + c.l2 + '</div><div class="mt cap" id="d' + i + '">' + c.sub + '</div></div>';
     } else if (c.type === 'place') {
@@ -94,7 +94,7 @@
           rv('a' + i, u, 0.3, 24);
           c.l1.split('').forEach(function (ch, k) { var e = $('lt' + i + '_' + k), o = out3((u - 0.55 - k * 0.18) / 0.6); e.style.opacity = o; e.style.transform = 'translateY(' + ((1 - o) * 70) + 'px) scale(' + (0.9 + 0.1 * o) + ')'; });
           var dl = 0.55 + c.l1.length * 0.18 + 0.2; rv('c' + i, u, dl, 30); rv('d' + i, u, dl + 0.5, 20);
-        } else { rv('a' + i, u, 0.45, 30); rv('b' + i, u, 0.6, 60); rv('c' + i, u, 0.78, 40); rv('d' + i, u, 1.05, 24); }
+        } else { rv('a' + i, u, 0.45, 30); rv('b' + i, u, 0.6, 60); rv('c' + i, u, 0.78, 40); rv('d' + i, u, 1.05, 24); rv('e' + i, u, 0.9, 0); var bdg = $('bd' + i); if (bdg) bdg.style.transform = 'rotate(' + (u * 9) + 'deg)'; }
       }
       if (c.type === 'place') {
         rv('n' + i, u, 0.35, 40); rv('nm' + i, u, 0.45, 170); rv('sb' + i, u, 0.72, 24);
