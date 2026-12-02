@@ -14,7 +14,9 @@ ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 MANIFEST = os.path.join(ROOT, "assets/images_manifest.json")
 OUT = os.path.join(ROOT, "public/images")
 CREDITS = os.path.join(ROOT, "src/data/credits.json")
-UA = {"User-Agent": "DocumentaryResearch/1.0 (educational documentary; contact via repository)"}
+# Wikimedia's robot policy requires a descriptive User-Agent WITH contact info (URL or e-mail).
+# Set it yourself:  export WIKIMEDIA_UA="MyDocFilm/1.0 (you@example.com)"
+UA = {"User-Agent": os.environ.get("WIKIMEDIA_UA", "")}
 API = "https://commons.wikimedia.org/w/api.php"
 FREE = re.compile(r"^(CC0|Public domain|PD|CC BY(-SA)? \d\.\d)", re.I)
 
@@ -49,6 +51,8 @@ def grade(img: Image.Image) -> Image.Image:
 
 
 def main():
+    if not UA["User-Agent"]:
+        sys.exit("Set WIKIMEDIA_UA with your contact info (see Wikimedia User-Agent policy).")
     manifest = json.load(open(MANIFEST))
     credits = json.load(open(CREDITS)) if os.path.exists(CREDITS) else {}
     os.makedirs(OUT, exist_ok=True)

@@ -462,7 +462,7 @@ def build_mix():
     sfx = np.pad(sfx, ((0, N - len(sfx)), (0, 0)))
     write(os.path.join(A, "stem_vo.wav"), vo)
     write(os.path.join(A, "stem_music_ducked.wav"), normalize_peak(music, 0.9))
-    mix = vo * 1.0 + music * 0.30 + sfx * 0.45
+    mix = vo * 1.0 + music * 0.60 + sfx * 0.60
     mix = np.tanh(mix * 1.1) / 1.1  # soft clip safety
     tmp = os.path.join(A, "_mix_raw.wav")
     write(tmp, mix)
