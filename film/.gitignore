@@ -7,3 +7,4 @@ public/audio/*.wav
 public/audio/music/
 research_commons*.txt
 film/out/
+ffmpeg2pass*
