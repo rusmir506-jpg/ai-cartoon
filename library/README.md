@@ -27,6 +27,9 @@ Names: `batchN_NN.jpg` = Nth photo of batch N, in the order sent. Contents, so y
 11 Phuket, Thailand (beach with boats, a Tiffany & Co bag on a balcony, limestone bay); 12 Tel Aviv, Israel (stormy beach with a kite, towers at night, glass towers).
 Slices are small (720x421 or 1179x693): use as a band or small element, not full-bleed 9:16.
 
+## 2026-12-02 Phuket (10 photos + 5 videos)
+`photos/phuket_*.jpg`, `videos/phuket_v1..v5.mov` (portrait clips). garden_night: night garden with Aperol umbrellas (brand ads, avoid or crop); lilies_a / lilies_b: a woman seen from behind on a pier with giant water lilies and a Thai wooden house (lilies_b is 4:5, lilies_a is 9:16); karst_bay: limestone cliffs and a boat (clean); garden_dusk: dusk garden with street lamps; elephant: elephant being fed a banana; rabbits: caged rabbits (skip); pool_sofas: pool club with a few small people; washroom: bathroom (skip); pool_pier: pool with a wooden pier. v1: night window with Christmas lights; v2/v3: catamaran bow at sea (v3 has a head in frame); v4: elephant trunk; v5: cable wake park.
+
 ## Before using a photo in a video
 - Skip frames with readable car plates, names on receipts or cups, and recognisable people.
 - Photos that look AI-generated should not be used if the video claims "real photos".
