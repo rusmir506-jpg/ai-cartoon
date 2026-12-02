@@ -12,9 +12,18 @@
     var el = document.createElement('div'); el.className = 'sc'; el.id = 'sc' + i;
     var c = b.card || {}, h = '';
     (b.shots || []).forEach(function (s, j) {
-      h += '<div class="ph' + (c.type === 'tips' ? ' blur' : '') + '" id="ph' + i + '_' + j + '"><img id="pi' + i + '_' + j + '" src="file://' + s.file + '" style="width:' + s.iw + 'px;height:' + s.ih + 'px"></div>';
+      h += '<div class="ph' + (c.type === 'tips' ? ' blur' : '') + '" id="ph' + i + '_' + j + '"><img id="pi' + i + '_' + j + '" src="file://' + s.file + '" style="width:' + s.iw + 'px;height:' + s.ih + 'px' + (c.grade ? ';filter:' + c.grade + '!important' : '') + '"></div>';
     });
     h += '<div class="shade ' + (c.type || '') + '"></div>';
+    if (c.variant === 'type') {
+      var yc = c.type === 'cover', yp = c.type === 'place';
+      h += '<div class="ty-sh"></div>' + (yc ? '' : '<div class="tyn" id="yn' + i + '">' + c.n + '</div>') +
+        '<div class="tyb"><div class="tyl" id="ya' + i + '">' + (yc ? c.kick : 'идея ' + c.n) + '</div>' +
+        '<div class="tyt" id="yb' + i + '"' + (yc ? ' style="font-size:210px;line-height:.96;letter-spacing:.03em"' : (c.name.length > 12 ? ' style="font-size:82px"' : '')) + '>' + (yc ? c.l1 : c.name) + '</div>' +
+        '<div class="tyr" id="yr' + i + '"></div>' +
+        (yc ? '<div class="tyx" id="yc' + i + '">' + c.l2 + '</div>' : '<div class="tys" id="yc' + i + '">' + c.sub + '</div>' + (yp ? '<div class="tyt3" id="yd' + i + '"><div><small>днём</small><b id="av' + i + '">+0°</b></div><div><small>вода</small><b id="wv' + i + '">+0°</b></div></div>' : '')) +
+        '</div>';
+    } else
     if (c.variant === 'ticket') {
       var isCov = c.type === 'cover', isPl = c.type === 'place';
       var tn = isCov ? c.l1 : c.name, tsz = isCov ? 150 : (tn.length > 14 ? 92 : 104);
@@ -101,12 +110,18 @@
         if (c.anim && window.ANIM[c.anim]) { var ar = $('an' + i); if (!el._p) { window.ANIMH.prep(ar); el._p = 1; } window.ANIMH.run(ar, u); window.ANIM[c.anim].upd(ar, u); }
         $('tk' + i).style.strokeDashoffset = String((1 - tk) * 130);
       }
-      if (c.type === 'cover' && TL.style !== 'luxe' && c.variant !== 'ticket') {
+      if (c.type === 'cover' && TL.style !== 'luxe' && c.variant !== 'ticket' && c.variant !== 'type') {
         if (TL.style === 'greek') {
           rv('a' + i, u, 0.3, 24);
           c.l1.split('').forEach(function (ch, k) { var e = $('lt' + i + '_' + k), o = out3((u - 0.55 - k * 0.18) / 0.6); e.style.opacity = o; e.style.transform = 'translateY(' + ((1 - o) * 70) + 'px) scale(' + (0.9 + 0.1 * o) + ')'; });
           var dl = 0.55 + c.l1.length * 0.18 + 0.2; rv('c' + i, u, dl, 30); rv('d' + i, u, dl + 0.5, 20);
         } else { rv('a' + i, u, 0.45, 30); rv('b' + i, u, 0.6, 60); rv('c' + i, u, 0.78, 40); rv('d' + i, u, 1.05, 24); rv('e' + i, u, 0.9, 0); var bdg = $('bd' + i); if (bdg) bdg.style.transform = 'rotate(' + (u * 9) + 'deg)'; }
+      }
+      if (c.variant === 'type') {
+        rv('yn' + i, u, 0.25, 70); rv('ya' + i, u, 0.5, 14); rv('yb' + i, u, 0.65, 40);
+        var yr = $('yr' + i), yro = out3((u - 1.0) / 0.5); yr.style.transform = 'scaleX(' + yro + ')';
+        rv('yc' + i, u, 1.1, 18); rv('yd' + i, u, 1.3, 18);
+        if (c.type === 'place') { var cn3 = out3((u - 1.3) / 1.0); $('av' + i).textContent = '+' + Math.round(c.air * cn3) + '°'; $('wv' + i).textContent = '+' + Math.round(c.water * cn3) + '°'; }
       }
       if (c.variant === 'ticket') {
         var tw = $('tw' + i), to = out3((u - 0.3) / 0.85);
@@ -116,13 +131,13 @@
         st.style.opacity = so * 0.95; st.style.transform = 'rotate(' + (-13 + (1 - so) * 22) + 'deg) scale(' + (1 + (1 - so) * 0.55) + ')';
         if (c.type === 'place') { var cn2 = out3((u - 1.3) / 1.0); $('av' + i).textContent = '+' + Math.round(c.air * cn2) + '°'; $('wv' + i).textContent = '+' + Math.round(c.water * cn2) + '°'; }
       }
-      if (c.type === 'place' && c.variant !== 'ticket') {
+      if (c.type === 'place' && c.variant !== 'ticket' && c.variant !== 'type') {
         rv('n' + i, u, 0.35, 40); rv('nm' + i, u, 0.45, 170); rv('sb' + i, u, 0.72, 24);
         var ru = $('ru' + i), ro = out3((u - 0.85) / 0.5); ru.style.opacity = ro; ru.style.transform = 'scaleX(' + ro + ')';
         rv('tp' + i, u, 0.95, 24); var cn = out3((u - 0.95) / 1.0);
         $('av' + i).textContent = '+' + Math.round(c.air * cn) + '°'; $('wv' + i).textContent = '+' + Math.round(c.water * cn) + '°';
       }
-      if (c.type === 'fact' && c.variant !== 'ticket') { rv('n' + i, u, 0.35, 40); rv('nm' + i, u, 0.45, 170); rv('sb' + i, u, 0.75, 24); }
+      if (c.type === 'fact' && c.variant !== 'ticket' && c.variant !== 'type') { rv('n' + i, u, 0.35, 40); rv('nm' + i, u, 0.45, 170); rv('sb' + i, u, 0.75, 24); }
       if (c.type === 'tips') { rv('t' + i, u, 0.4, 40); c.items.forEach(function (it, k) { rv('r' + i + '_' + k, u, 0.75 + 0.4 * k, 40); }); }
     });
     // overlays

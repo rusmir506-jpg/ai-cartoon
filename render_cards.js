@@ -39,6 +39,18 @@ const css = `*{margin:0;padding:0;box-sizing:border-box}
 .tkbc{height:34px;margin:4px 50px 34px;background:repeating-linear-gradient(90deg,#1B2428 0 3px,transparent 3px 6px,#1B2428 6px 7px,transparent 7px 11px,#1B2428 11px 15px,transparent 15px 17px);opacity:.8}
 .tkst{position:absolute;right:14px;top:-104px;opacity:0;transform-origin:50% 50%}
 
+.ty-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,12,.34) 0%,rgba(8,10,12,0) 22%,rgba(8,10,12,0) 38%,rgba(8,10,12,.6) 64%,rgba(8,10,12,.92) 100%)}
+.tyn{position:absolute;left:46px;bottom:480px;font-family:TS,serif;font-size:560px;line-height:.78;color:transparent;-webkit-text-stroke:2.5px rgba(255,255,255,.55);letter-spacing:-.03em;opacity:0}
+.tyb{color:#fff;position:absolute;left:72px;right:72px;bottom:150px;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.tyl{font-family:MT,sans-serif;font-weight:500;font-size:24px;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.75);opacity:0}
+.tyt{font-family:TS,sans-serif;font-size:94px;line-height:1.06;letter-spacing:.05em;text-transform:uppercase;margin-top:26px;opacity:0}
+.tyr{width:88px;height:2px;background:#fff;margin:34px 0 28px;transform-origin:0 50%;transform:scaleX(0)}
+.tys{font-family:TS,sans-serif;font-size:36px;line-height:1.46;color:rgba(255,255,255,.9);max-width:880px;opacity:0}
+.tyx{font-family:CG,serif;font-style:italic;font-weight:500;font-size:100px;line-height:1;opacity:0}
+.tyt3{display:flex;gap:80px;margin-top:30px;opacity:0}
+.tyt3 small{display:block;font-family:MT,sans-serif;font-weight:500;font-size:22px;letter-spacing:.4em;text-transform:uppercase;color:rgba(255,255,255,.72)}
+.tyt3 b{display:block;font-family:TS,sans-serif;font-weight:400;font-size:98px;line-height:1;margin-top:10px}
+
 .frm{position:absolute;left:48px;right:48px;top:48px;bottom:48px;border:2px solid rgba(255,255,255,.82);z-index:3;pointer-events:none}
 .fcv{position:absolute;left:0;right:0;top:0;bottom:0;z-index:4;text-align:center;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.55)}
 .fcv::before{content:'';position:absolute;left:0;right:0;top:700px;bottom:0;background:linear-gradient(180deg,rgba(6,9,12,0),rgba(6,9,12,.5) 38%,rgba(6,9,12,.68));z-index:-1}
@@ -166,7 +178,7 @@ const NOTESCSS = `
 .luxe .n2{font-family:CG,serif;font-style:italic;font-weight:500;font-size:84px;color:#F6F1E7;text-shadow:0 3px 18px rgba(0,0,0,.5);opacity:0;margin-top:26px}
 `;
 const BODYCLS = (['greek', 'luxe', 'ticket'].includes(TL.style) ? TL.style : '') + (TL.theme ? ' ' + TL.theme : '');
-const html = '<meta charset="utf-8"><style>' + fonts + (TL.style === 'greek' ? greekFonts : '') + (TL.style === 'luxe' ? notesFonts : '') + css + (TL.style === 'greek' ? GREEKCSS : '') + (TL.style === 'luxe' ? NOTESCSS : '') + '</style><body class="' + BODYCLS + '"><div id="scenes"></div><div id="chk"></div>' +
+const html = '<meta charset="utf-8"><style>' + fonts + (TL.style === 'greek' || TL.style === 'ticket' ? greekFonts : '') + (TL.style === 'luxe' ? notesFonts : '') + css + (TL.style === 'greek' ? GREEKCSS : '') + (TL.style === 'luxe' ? NOTESCSS : '') + '</style><body class="' + BODYCLS + '"><div id="scenes"></div><div id="chk"></div>' +
   '<div id="top"><div class="cg wm">InVoyage</div><div class="mt cnt" id="cnt"></div></div><div id="dots"></div>' +
   '<div id="hint" class="mt">листай<svg width="40" height="22" viewBox="0 0 40 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M2 11h34M26 2l10 9-10 9"/></svg></div>' +
   '<div id="end"><img id="elogo" src="' + LOGO + '"><div id="etag">' + TL.end.tag + '</div></div>' +
