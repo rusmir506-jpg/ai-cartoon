@@ -16,6 +16,29 @@ const notesFonts = ff('MS', 'marck-script', 400);
 const greekFonts = ff('FR', 'forum', 400) + ff('TS', 'tenor-sans', 400);
 const LOGO = 'file://' + path.resolve(__dirname, 'assets/invoyage_logo.jpg');
 const css = `*{margin:0;padding:0;box-sizing:border-box}
+.ticket #dots,.ticket #hint{display:none}
+.ticket .shade{background:linear-gradient(180deg,rgba(0,0,0,.34) 0%,rgba(0,0,0,0) 26%,rgba(0,0,0,0) 50%,rgba(0,0,0,.42) 100%)}
+.tkw{position:absolute;left:78px;right:78px;bottom:150px;filter:drop-shadow(0 28px 38px rgba(0,0,0,.45));opacity:0;z-index:5}
+.tkw.cov{bottom:170px}
+.tkt{--py:324px;position:relative;background:#F4EFE6;color:#1B2428;border-radius:16px;overflow:hidden;-webkit-mask-image:radial-gradient(circle 27px at 0 var(--py),#0000 98%,#000 100%),radial-gradient(circle 27px at 100% var(--py),#0000 98%,#000 100%);-webkit-mask-composite:source-in;mask-composite:intersect}
+.cov .tkt{--py:424px}
+.tkh{height:84px;display:flex;justify-content:space-between;align-items:center;padding:0 50px;font-family:MT,sans-serif;font-weight:600;font-size:21px;letter-spacing:.34em;color:#6A7378;border-bottom:1.5px solid rgba(27,36,40,.12)}
+.tki{font-family:CG,serif;font-style:italic;font-weight:600;font-size:42px;letter-spacing:.02em;color:#2C8F97}
+.tkm{height:240px;padding:36px 50px 0}
+.cov .tkm{height:340px}
+.tkl{font-family:MT,sans-serif;font-weight:600;font-size:22px;letter-spacing:.34em;text-transform:uppercase;color:#6A7378}
+.tkn{font-family:CG,serif;font-style:italic;font-weight:600;line-height:1.02;margin-top:22px;letter-spacing:-.01em;white-space:nowrap}
+.cov .tkn{font-style:normal;letter-spacing:.04em;text-transform:uppercase}
+.tkx{font-family:CG,serif;font-style:italic;font-weight:500;font-size:68px;line-height:1;color:#2C8F97;margin-top:16px}
+.tkp{height:0;border-top:3px dashed rgba(27,36,40,.3);margin:0 44px}
+.tks{padding:30px 50px 22px;min-height:150px}
+.tkd{font-family:MT,sans-serif;font-weight:500;font-size:33px;line-height:1.42;color:#2B353A}
+.tkt3{display:flex;gap:80px}
+.tkt3 small{display:block;font-family:MT,sans-serif;font-weight:600;font-size:22px;letter-spacing:.34em;text-transform:uppercase;color:#6A7378}
+.tkt3 b{display:block;font-family:OS,sans-serif;font-weight:600;font-size:100px;line-height:1;margin-top:12px;color:#1B2428}
+.tkbc{height:34px;margin:4px 50px 34px;background:repeating-linear-gradient(90deg,#1B2428 0 3px,transparent 3px 6px,#1B2428 6px 7px,transparent 7px 11px,#1B2428 11px 15px,transparent 15px 17px);opacity:.8}
+.tkst{position:absolute;right:14px;top:-104px;opacity:0;transform-origin:50% 50%}
+
 .frm{position:absolute;left:48px;right:48px;top:48px;bottom:48px;border:2px solid rgba(255,255,255,.82);z-index:3;pointer-events:none}
 .fcv{position:absolute;left:0;right:0;top:0;bottom:0;z-index:4;text-align:center;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.55)}
 .fcv::before{content:'';position:absolute;left:0;right:0;top:700px;bottom:0;background:linear-gradient(180deg,rgba(6,9,12,0),rgba(6,9,12,.5) 38%,rgba(6,9,12,.68));z-index:-1}
@@ -142,7 +165,7 @@ const NOTESCSS = `
 .luxe .nw span{display:inline-block;padding:20px 0 20px .3em;border-top:2px solid #C9A55C;border-bottom:2px solid #C9A55C}
 .luxe .n2{font-family:CG,serif;font-style:italic;font-weight:500;font-size:84px;color:#F6F1E7;text-shadow:0 3px 18px rgba(0,0,0,.5);opacity:0;margin-top:26px}
 `;
-const BODYCLS = ((TL.style === 'greek' || TL.style === 'luxe') ? TL.style : '') + (TL.theme ? ' ' + TL.theme : '');
+const BODYCLS = (['greek', 'luxe', 'ticket'].includes(TL.style) ? TL.style : '') + (TL.theme ? ' ' + TL.theme : '');
 const html = '<meta charset="utf-8"><style>' + fonts + (TL.style === 'greek' ? greekFonts : '') + (TL.style === 'luxe' ? notesFonts : '') + css + (TL.style === 'greek' ? GREEKCSS : '') + (TL.style === 'luxe' ? NOTESCSS : '') + '</style><body class="' + BODYCLS + '"><div id="scenes"></div><div id="chk"></div>' +
   '<div id="top"><div class="cg wm">InVoyage</div><div class="mt cnt" id="cnt"></div></div><div id="dots"></div>' +
   '<div id="hint" class="mt">листай<svg width="40" height="22" viewBox="0 0 40 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M2 11h34M26 2l10 9-10 9"/></svg></div>' +

@@ -15,6 +15,18 @@
       h += '<div class="ph' + (c.type === 'tips' ? ' blur' : '') + '" id="ph' + i + '_' + j + '"><img id="pi' + i + '_' + j + '" src="file://' + s.file + '" style="width:' + s.iw + 'px;height:' + s.ih + 'px"></div>';
     });
     h += '<div class="shade ' + (c.type || '') + '"></div>';
+    if (c.variant === 'ticket') {
+      var isCov = c.type === 'cover', isPl = c.type === 'place';
+      var tn = isCov ? c.l1 : c.name, tsz = isCov ? 150 : (tn.length > 14 ? 92 : 104);
+      var tl = isCov ? c.kick : ('идея ' + c.n);
+      var tmid = isPl
+        ? '<div class="tkt3" id="td' + i + '"><div><small>днём</small><b id="av' + i + '">+0°</b></div><div><small>вода</small><b id="wv' + i + '">+0°</b></div></div>'
+        : '<div class="tkd" id="td' + i + '">' + c.sub + '</div>';
+      h += '<div class="tkw' + (isCov ? ' cov' : '') + '" id="tw' + i + '"><div class="tkt"><div class="tkh"><span>ПОСАДОЧНЫЙ ТАЛОН</span></div>' +
+        '<div class="tkm"><div class="tkl" id="ta' + i + '">' + tl + '</div><div class="tkn" id="tb' + i + '" style="font-size:' + tsz + 'px">' + tn + '</div>' + (isCov ? '<div class="tkx" id="tc' + i + '">' + c.l2 + '</div>' : '') + '</div>' +
+        '<div class="tkp"></div><div class="tks">' + tmid + '</div><div class="tkbc"></div></div>' +
+        '<svg class="tkst" id="st' + i + '" viewBox="0 0 220 220" width="210" height="210"><circle cx="110" cy="110" r="102" fill="rgba(244,239,230,.94)" stroke="#2C8F97" stroke-width="5"/><circle cx="110" cy="110" r="88" fill="none" stroke="#2C8F97" stroke-width="1.8"/><path id="sp' + i + '" d="M110,110 m-72,0 a72,72 0 1,1 144,0 a72,72 0 1,1 -144,0" fill="none"/><text font-family="MT,sans-serif" font-size="19" font-weight="600" fill="#2C8F97" letter-spacing="3"><textPath href="#sp' + i + '" textLength="440" lengthAdjust="spacing">ПХУКЕТ · ТАИЛАНД · ПХУКЕТ · ТАИЛАНД ·</textPath></text><text x="110" y="130" text-anchor="middle" font-family="CG,serif" font-size="70" font-weight="600" font-style="italic" fill="#2C8F97">' + (c.stamp || c.n) + '</text></svg></div>';
+    } else
     if (c.type === 'cover' && TL.style === 'luxe') {
       var parts = c.l1.split(' '), num = parts.shift(), word = parts.join(' ');
       h += '<div class="blk" style="top:560px;text-align:center"><div class="nk" id="a' + i + '">' + c.kick + '</div><div class="n5" id="b' + i + '"' + (num.length > 2 ? ' style="font-size:' + Math.floor(380 * 2.2 / num.length) + 'px"' : '') + '>' + num + '<svg viewBox="0 0 300 400" preserveAspectRatio="none"><ellipse id="el' + i + '" cx="150" cy="200" rx="142" ry="192"/></svg></div><div class="nw" id="c' + i + '"><span>' + word + '</span></div><div class="n2" id="d' + i + '">' + c.l2 + '</div></div>';
@@ -89,20 +101,28 @@
         if (c.anim && window.ANIM[c.anim]) { var ar = $('an' + i); if (!el._p) { window.ANIMH.prep(ar); el._p = 1; } window.ANIMH.run(ar, u); window.ANIM[c.anim].upd(ar, u); }
         $('tk' + i).style.strokeDashoffset = String((1 - tk) * 130);
       }
-      if (c.type === 'cover' && TL.style !== 'luxe') {
+      if (c.type === 'cover' && TL.style !== 'luxe' && c.variant !== 'ticket') {
         if (TL.style === 'greek') {
           rv('a' + i, u, 0.3, 24);
           c.l1.split('').forEach(function (ch, k) { var e = $('lt' + i + '_' + k), o = out3((u - 0.55 - k * 0.18) / 0.6); e.style.opacity = o; e.style.transform = 'translateY(' + ((1 - o) * 70) + 'px) scale(' + (0.9 + 0.1 * o) + ')'; });
           var dl = 0.55 + c.l1.length * 0.18 + 0.2; rv('c' + i, u, dl, 30); rv('d' + i, u, dl + 0.5, 20);
         } else { rv('a' + i, u, 0.45, 30); rv('b' + i, u, 0.6, 60); rv('c' + i, u, 0.78, 40); rv('d' + i, u, 1.05, 24); rv('e' + i, u, 0.9, 0); var bdg = $('bd' + i); if (bdg) bdg.style.transform = 'rotate(' + (u * 9) + 'deg)'; }
       }
-      if (c.type === 'place') {
+      if (c.variant === 'ticket') {
+        var tw = $('tw' + i), to = out3((u - 0.3) / 0.85);
+        tw.style.opacity = Math.min(1, to * 2.2); tw.style.transform = 'translateY(' + ((1 - to) * 780) + 'px) rotate(' + (-1.3 - (1 - to) * 5) + 'deg)';
+        rv('ta' + i, u, 0.9, 10); rv('tb' + i, u, 1.0, 16); rv('tc' + i, u, 1.15, 12); rv('td' + i, u, 1.3, 12);
+        var st = $('st' + i), so = out3((u - 1.5) / 0.35);
+        st.style.opacity = so * 0.95; st.style.transform = 'rotate(' + (-13 + (1 - so) * 22) + 'deg) scale(' + (1 + (1 - so) * 0.55) + ')';
+        if (c.type === 'place') { var cn2 = out3((u - 1.3) / 1.0); $('av' + i).textContent = '+' + Math.round(c.air * cn2) + '°'; $('wv' + i).textContent = '+' + Math.round(c.water * cn2) + '°'; }
+      }
+      if (c.type === 'place' && c.variant !== 'ticket') {
         rv('n' + i, u, 0.35, 40); rv('nm' + i, u, 0.45, 170); rv('sb' + i, u, 0.72, 24);
         var ru = $('ru' + i), ro = out3((u - 0.85) / 0.5); ru.style.opacity = ro; ru.style.transform = 'scaleX(' + ro + ')';
         rv('tp' + i, u, 0.95, 24); var cn = out3((u - 0.95) / 1.0);
         $('av' + i).textContent = '+' + Math.round(c.air * cn) + '°'; $('wv' + i).textContent = '+' + Math.round(c.water * cn) + '°';
       }
-      if (c.type === 'fact') { rv('n' + i, u, 0.35, 40); rv('nm' + i, u, 0.45, 170); rv('sb' + i, u, 0.75, 24); }
+      if (c.type === 'fact' && c.variant !== 'ticket') { rv('n' + i, u, 0.35, 40); rv('nm' + i, u, 0.45, 170); rv('sb' + i, u, 0.75, 24); }
       if (c.type === 'tips') { rv('t' + i, u, 0.4, 40); c.items.forEach(function (it, k) { rv('r' + i + '_' + k, u, 0.75 + 0.4 * k, 40); }); }
     });
     // overlays
