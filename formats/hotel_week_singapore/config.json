@@ -23,14 +23,14 @@
       },
       "photos": [
         {
-          "img": "footage/singapore/cover_walkway.jpg",
+          "img": "footage/singapore/cover_a_tree.jpg",
           "move": [
             0.5,
             0.5,
             1.0,
             0.5,
             0.5,
-            1.06
+            1.05
           ]
         }
       ]
