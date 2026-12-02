@@ -39,6 +39,9 @@ const css = `*{margin:0;padding:0;box-sizing:border-box}
 .tkbc{height:34px;margin:4px 50px 34px;background:repeating-linear-gradient(90deg,#1B2428 0 3px,transparent 3px 6px,#1B2428 6px 7px,transparent 7px 11px,#1B2428 11px 15px,transparent 15px 17px);opacity:.8}
 .tkst{position:absolute;right:14px;top:-104px;opacity:0;transform-origin:50% 50%}
 
+.c45 #top{top:330px}
+.c45 .tyb{bottom:405px}
+.c45 .tyn{bottom:735px}
 .ty-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,12,.34) 0%,rgba(8,10,12,0) 22%,rgba(8,10,12,0) 38%,rgba(8,10,12,.6) 64%,rgba(8,10,12,.92) 100%)}
 .tyn{position:absolute;left:46px;bottom:480px;font-family:TS,serif;font-size:560px;line-height:.78;color:transparent;-webkit-text-stroke:2.5px rgba(255,255,255,.55);letter-spacing:-.03em;opacity:0}
 .tyb{color:#fff;position:absolute;left:72px;right:72px;bottom:150px;text-shadow:0 2px 24px rgba(0,0,0,.5)}
@@ -205,7 +208,7 @@ const html = '<meta charset="utf-8"><style>' + fonts + (TL.style === 'greek' || 
       await p.evaluate(async t => { window.FORCE = true; render(t); await window.settle(); }, times[i]);
       const id = String(i + 1).padStart(2, '0');
       await p.screenshot({ path: OUT + '_' + id + '_916.png' });
-      await p.screenshot({ path: OUT + '_' + id + '_45.png', clip: { x: 0, y: 285, width: 1080, height: 1350 } });
+      await p.evaluate(() => document.body.classList.add('c45')); await p.screenshot({ path: OUT + '_' + id + '_45.png', clip: { x: 0, y: 285, width: 1080, height: 1350 } }); await p.evaluate(() => document.body.classList.remove('c45'));
     }
     fs.unlinkSync(tmp); await b.close(); return;
   }
@@ -215,7 +218,7 @@ const html = '<meta charset="utf-8"><style>' + fonts + (TL.style === 'greek' || 
       await p.evaluate(async t => { window.FORCE = true; render(t); await window.settle(); }, times[i]);
       const id = String(i + 1).padStart(2, '0');
       await p.screenshot({ path: OUT + '_' + id + '_916.png' });
-      await p.screenshot({ path: OUT + '_' + id + '_45.png', clip: { x: 0, y: 285, width: 1080, height: 1350 } });
+      await p.evaluate(() => document.body.classList.add('c45')); await p.screenshot({ path: OUT + '_' + id + '_45.png', clip: { x: 0, y: 285, width: 1080, height: 1350 } }); await p.evaluate(() => document.body.classList.remove('c45'));
     }
     fs.unlinkSync(tmp); await b.close(); return;
   }
