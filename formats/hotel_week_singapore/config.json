@@ -1,7 +1,7 @@
 {
   "name": "hotel_week_singapore",
   "renderer": "render_cards.js",
-  "style": "cards",
+  "style": "ticket",
   "hud": false,
   "voice": "FGY2WhTYpPnrIDTdsKH5",
   "model": "eleven_v3",
@@ -13,11 +13,12 @@
       "scene": "card",
       "card": {
         "type": "cover",
-        "kick": "отель недели",
-        "l1": "Parkroyal",
-        "l2": "Collection Pickering",
-        "sub": "Сингапур",
-        "variant": "frame"
+        "kick": "Сингапур · каждую среду",
+        "l1": "ОТЕЛЬ<br>НЕДЕЛИ",
+        "l2": "Parkroyal Collection Pickering",
+        "variant": "type",
+        "grade": "saturate(1.2) contrast(1.08) brightness(1.02)",
+        "l2size": 64
       },
       "photos": [
         {
@@ -40,7 +41,9 @@
         "type": "fact",
         "n": "01",
         "name": "Отель-сад",
-        "sub": "Проект бюро WOHA: здание ярусами, а на террасах растут сады."
+        "sub": "Проект бюро WOHA: здание ярусами, а на террасах растут сады.",
+        "variant": "type",
+        "grade": "saturate(1.15) contrast(1.06) brightness(1.04)"
       },
       "photos": [
         {
@@ -67,7 +70,9 @@
         "type": "fact",
         "n": "02",
         "name": "15 000 м² зелени",
-        "sub": "Около 15 000 м² садов и террас на ярусах здания."
+        "sub": "Около 15 000 м² садов и террас на ярусах здания.",
+        "variant": "type",
+        "grade": "saturate(1.3) contrast(1.1) brightness(1.04)"
       },
       "photos": [
         {
@@ -87,7 +92,9 @@
         "type": "fact",
         "n": "03",
         "name": "367 номеров",
-        "sub": "367 номеров и люксов, 16 этажей. Открылся в 2013 году."
+        "sub": "367 номеров и люксов, 16 этажей. Открылся в 2013 году.",
+        "variant": "type",
+        "grade": "saturate(1.18) contrast(1.08) brightness(1.04)"
       },
       "photos": [
         {
@@ -114,7 +121,9 @@
         "type": "fact",
         "n": "04",
         "name": "На границе районов",
-        "sub": "Между деловым районом Сингапура и Чайнатауном."
+        "sub": "Между деловым районом Сингапура и Чайнатауном.",
+        "variant": "type",
+        "grade": "saturate(1.2) contrast(1.08) brightness(1.03)"
       },
       "photos": [
         {
@@ -141,7 +150,9 @@
         "type": "fact",
         "n": "05",
         "name": "Wellness на 5 этаже",
-        "sub": "На 5 этаже спа, спортзал, бассейн и сад, по данным отеля."
+        "sub": "На 5 этаже спа, спортзал, бассейн и сад, по данным отеля.",
+        "variant": "type",
+        "grade": "saturate(1.3) contrast(1.1) brightness(1.04)"
       },
       "photos": [
         {
@@ -161,7 +172,11 @@
         "type": "fact",
         "n": "06",
         "name": "Декабрь: дожди",
-        "sub": "Днём около +30°, ночью около +24°. Самый дождливый месяц: около 19 дней с дождём."
+        "sub": "Днём около +30°, ночью около +24°. Самый дождливый месяц: около 19 дней с дождём.",
+        "variant": "type",
+        "grade": "saturate(1.3) contrast(1.1) brightness(1.05)",
+        "nocount": true,
+        "kick": "сезон"
       },
       "photos": [
         {

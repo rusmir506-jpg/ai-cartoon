@@ -21,7 +21,7 @@
         '<div class="tyb"><div class="tyl" id="ya' + i + '">' + (yc || c.nocount ? c.kick : 'идея ' + c.n) + '</div>' +
         '<div class="tyt" id="yb' + i + '"' + (yc ? ' style="font-size:210px;line-height:.96;letter-spacing:.03em"' : (c.name.length > 12 ? ' style="font-size:82px"' : '')) + '>' + (yc ? c.l1 : c.name) + '</div>' +
         '<div class="tyr" id="yr' + i + '"></div>' +
-        (yc ? '<div class="tyx" id="yc' + i + '">' + c.l2 + '</div>' : '<div class="tys" id="yc' + i + '">' + c.sub + '</div>' + (yp ? '<div class="tyt3" id="yd' + i + '"><div><small>днём</small><b id="av' + i + '">+0°</b></div><div><small>вода</small><b id="wv' + i + '">+0°</b></div></div>' : '')) +
+        (yc ? '<div class="tyx" id="yc' + i + '"' + (c.l2size ? ' style="font-size:' + c.l2size + 'px"' : '') + '>' + c.l2 + '</div>' : '<div class="tys" id="yc' + i + '">' + c.sub + '</div>' + (yp ? '<div class="tyt3" id="yd' + i + '"><div><small>днём</small><b id="av' + i + '">+0°</b></div><div><small>вода</small><b id="wv' + i + '">+0°</b></div></div>' : '')) +
         '</div>';
     } else
     if (c.variant === 'ticket') {
