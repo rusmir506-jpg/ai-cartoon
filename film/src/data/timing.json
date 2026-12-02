@@ -1,189 +1,189 @@
 {
   "fps": 30,
-  "totalSec": 532.746,
-  "totalFrames": 15982,
+  "totalSec": 532.752,
+  "totalFrames": 15983,
   "chapters": [
     {
       "id": "ch1",
       "start": 0.0,
       "card": 0.0,
-      "end": 37.299,
+      "end": 37.316,
       "segments": [
         {
           "id": "s01",
           "scene": "billionReveal",
           "voStart": 2.2,
-          "voDur": 10.702,
-          "end": 14.152,
+          "voDur": 10.709,
+          "end": 14.159,
           "sceneStart": 0.0,
-          "sceneEnd": 14.002
+          "sceneEnd": 14.009
         },
         {
           "id": "s02",
           "scene": "portraitIntro",
-          "voStart": 14.152,
-          "voDur": 9.612,
-          "end": 24.614,
-          "sceneStart": 14.002,
-          "sceneEnd": 24.464
+          "voStart": 14.159,
+          "voDur": 9.622,
+          "end": 24.631,
+          "sceneStart": 14.009,
+          "sceneEnd": 24.481
         },
         {
           "id": "s03",
           "scene": "bigQuestion",
-          "voStart": 24.614,
+          "voStart": 24.631,
           "voDur": 11.335,
-          "end": 37.299,
-          "sceneStart": 24.464,
-          "sceneEnd": 37.299
+          "end": 37.316,
+          "sceneStart": 24.481,
+          "sceneEnd": 37.316
         }
       ]
     },
     {
       "id": "ch2",
-      "start": 37.299,
+      "start": 37.316,
       "card": 5.0,
-      "end": 89.618,
+      "end": 89.528,
       "segments": [
         {
           "id": "s04",
           "scene": "mapChildhood",
-          "voStart": 42.299,
-          "voDur": 8.849,
-          "end": 51.498,
-          "sceneStart": 42.299,
-          "sceneEnd": 51.348
+          "voStart": 42.316,
+          "voDur": 8.828,
+          "end": 51.494,
+          "sceneStart": 42.316,
+          "sceneEnd": 51.344
         },
         {
           "id": "s05",
           "scene": "sovietYouth",
-          "voStart": 51.498,
+          "voStart": 51.494,
           "voDur": 6.733,
-          "end": 58.581,
-          "sceneStart": 51.348,
-          "sceneEnd": 58.431
+          "end": 58.577,
+          "sceneStart": 51.344,
+          "sceneEnd": 58.427
         },
         {
           "id": "s06",
           "scene": "perestroika",
-          "voStart": 58.581,
+          "voStart": 58.577,
           "voDur": 8.301,
-          "end": 67.232,
-          "sceneStart": 58.431,
-          "sceneEnd": 67.082
+          "end": 67.228,
+          "sceneStart": 58.427,
+          "sceneEnd": 67.078
         },
         {
           "id": "s07",
           "scene": "toys",
-          "voStart": 67.232,
-          "voDur": 8.936,
-          "end": 76.518,
-          "sceneStart": 67.082,
-          "sceneEnd": 76.368
+          "voStart": 67.228,
+          "voDur": 8.884,
+          "end": 76.462,
+          "sceneStart": 67.078,
+          "sceneEnd": 76.312
         },
         {
           "id": "s08",
           "scene": "tradeNineties",
-          "voStart": 76.518,
-          "voDur": 12.15,
-          "end": 89.618,
-          "sceneStart": 76.368,
-          "sceneEnd": 89.618
+          "voStart": 76.462,
+          "voDur": 12.116,
+          "end": 89.528,
+          "sceneStart": 76.312,
+          "sceneEnd": 89.528
         }
       ]
     },
     {
       "id": "ch3",
-      "start": 89.618,
+      "start": 89.528,
       "card": 2.6,
-      "end": 175.481,
+      "end": 175.477,
       "segments": [
         {
           "id": "s09",
           "scene": "sibneftMap",
-          "voStart": 92.218,
-          "voDur": 13.806,
-          "end": 106.374,
-          "sceneStart": 92.218,
-          "sceneEnd": 106.224
+          "voStart": 92.128,
+          "voDur": 13.826,
+          "end": 106.304,
+          "sceneStart": 92.128,
+          "sceneEnd": 106.154
         },
         {
           "id": "s10",
           "scene": "loansForShares",
-          "voStart": 106.374,
+          "voStart": 106.304,
           "voDur": 13.872,
-          "end": 120.596,
-          "sceneStart": 106.224,
-          "sceneEnd": 120.446
+          "end": 120.526,
+          "sceneStart": 106.154,
+          "sceneEnd": 120.376
         },
         {
           "id": "s11",
           "scene": "oilGrowth",
-          "voStart": 120.596,
-          "voDur": 10.143,
-          "end": 131.09,
-          "sceneStart": 120.446,
-          "sceneEnd": 130.94
+          "voStart": 120.526,
+          "voDur": 10.157,
+          "end": 131.033,
+          "sceneStart": 120.376,
+          "sceneEnd": 130.883
         },
         {
           "id": "s12",
           "scene": "berezovskyClaim",
-          "voStart": 131.09,
-          "voDur": 13.697,
-          "end": 145.137,
-          "sceneStart": 130.94,
-          "sceneEnd": 144.987
+          "voStart": 131.033,
+          "voDur": 13.707,
+          "end": 145.09,
+          "sceneStart": 130.883,
+          "sceneEnd": 144.94
         },
         {
           "id": "s13",
           "scene": "courtVerdict",
-          "voStart": 145.137,
-          "voDur": 16.623,
-          "end": 162.109,
-          "sceneStart": 144.987,
-          "sceneEnd": 161.959
+          "voStart": 145.09,
+          "voDur": 16.646,
+          "end": 162.086,
+          "sceneStart": 144.94,
+          "sceneEnd": 161.936
         },
         {
           "id": "s14",
           "scene": "gazpromHeadlines",
-          "voStart": 162.109,
-          "voDur": 12.422,
-          "end": 175.481,
-          "sceneStart": 161.959,
-          "sceneEnd": 175.481
+          "voStart": 162.086,
+          "voDur": 12.44,
+          "end": 175.477,
+          "sceneStart": 161.936,
+          "sceneEnd": 175.477
         }
       ]
     },
     {
       "id": "ch4",
-      "start": 175.481,
+      "start": 175.477,
       "card": 2.6,
       "end": 211.58,
       "segments": [
         {
           "id": "s15",
           "scene": "forbesChart",
-          "voStart": 178.081,
-          "voDur": 8.394,
-          "end": 186.825,
-          "sceneStart": 178.081,
-          "sceneEnd": 186.675
+          "voStart": 178.077,
+          "voDur": 8.372,
+          "end": 186.799,
+          "sceneStart": 178.077,
+          "sceneEnd": 186.649
         },
         {
           "id": "s16",
           "scene": "evraz",
-          "voStart": 186.825,
+          "voStart": 186.799,
           "voDur": 7.286,
-          "end": 194.46,
-          "sceneStart": 186.675,
-          "sceneEnd": 194.31
+          "end": 194.434,
+          "sceneStart": 186.649,
+          "sceneEnd": 194.284
         },
         {
           "id": "s17",
           "scene": "luxury",
-          "voStart": 194.46,
-          "voDur": 10.188,
+          "voStart": 194.434,
+          "voDur": 10.215,
           "end": 204.999,
-          "sceneStart": 194.31,
+          "sceneStart": 194.284,
           "sceneEnd": 204.849
         },
         {
@@ -201,256 +201,256 @@
       "id": "ch5",
       "start": 211.58,
       "card": 2.6,
-      "end": 293.212,
+      "end": 292.98,
       "segments": [
         {
           "id": "s19",
           "scene": "chelseaDeal",
           "voStart": 214.18,
-          "voDur": 12.235,
-          "end": 226.764,
+          "voDur": 12.197,
+          "end": 226.727,
           "sceneStart": 214.18,
-          "sceneEnd": 226.614
+          "sceneEnd": 226.577
         },
         {
           "id": "s20",
           "scene": "stamfordBridge",
-          "voStart": 226.764,
+          "voStart": 226.727,
           "voDur": 12.906,
-          "end": 240.021,
-          "sceneStart": 226.614,
-          "sceneEnd": 239.871
+          "end": 239.983,
+          "sceneStart": 226.577,
+          "sceneEnd": 239.833
         },
         {
           "id": "s21",
           "scene": "transferSpree",
-          "voStart": 240.021,
+          "voStart": 239.983,
           "voDur": 10.69,
-          "end": 251.061,
-          "sceneStart": 239.871,
-          "sceneEnd": 250.911
+          "end": 251.023,
+          "sceneStart": 239.833,
+          "sceneEnd": 250.873
         },
         {
           "id": "s22",
           "scene": "mourinho",
-          "voStart": 251.061,
-          "voDur": 11.447,
-          "end": 262.858,
-          "sceneStart": 250.911,
-          "sceneEnd": 262.708
+          "voStart": 251.023,
+          "voDur": 11.469,
+          "end": 262.842,
+          "sceneStart": 250.873,
+          "sceneEnd": 262.692
         },
         {
           "id": "s23",
           "scene": "trophyCabinet",
-          "voStart": 262.858,
-          "voDur": 9.701,
-          "end": 272.91,
-          "sceneStart": 262.708,
-          "sceneEnd": 272.76
+          "voStart": 262.842,
+          "voDur": 9.65,
+          "end": 272.842,
+          "sceneStart": 262.692,
+          "sceneEnd": 272.692
         },
         {
           "id": "s24",
           "scene": "munich2012",
-          "voStart": 272.91,
+          "voStart": 272.842,
           "voDur": 10.469,
-          "end": 283.728,
-          "sceneStart": 272.76,
-          "sceneEnd": 283.578
+          "end": 283.66,
+          "sceneStart": 272.692,
+          "sceneEnd": 283.51
         },
         {
           "id": "s25",
           "scene": "porto2021",
-          "voStart": 283.728,
-          "voDur": 8.134,
-          "end": 293.212,
-          "sceneStart": 283.578,
-          "sceneEnd": 293.212
+          "voStart": 283.66,
+          "voDur": 7.97,
+          "end": 292.98,
+          "sceneStart": 283.51,
+          "sceneEnd": 292.98
         }
       ]
     },
     {
       "id": "ch6",
-      "start": 293.212,
+      "start": 292.98,
       "card": 2.6,
-      "end": 361.105,
+      "end": 361.039,
       "segments": [
         {
           "id": "s26",
           "scene": "invasion",
-          "voStart": 295.812,
-          "voDur": 9.346,
-          "end": 306.108,
-          "sceneStart": 295.812,
-          "sceneEnd": 305.958
+          "voStart": 295.58,
+          "voDur": 9.37,
+          "end": 305.9,
+          "sceneStart": 295.58,
+          "sceneEnd": 305.75
         },
         {
           "id": "s27",
           "scene": "saleStatement",
-          "voStart": 306.108,
-          "voDur": 8.966,
-          "end": 315.424,
-          "sceneStart": 305.958,
-          "sceneEnd": 315.274
+          "voStart": 305.9,
+          "voDur": 9.033,
+          "end": 315.283,
+          "sceneStart": 305.75,
+          "sceneEnd": 315.133
         },
         {
           "id": "s28",
           "scene": "sanctionsMarch",
-          "voStart": 315.424,
-          "voDur": 12.94,
-          "end": 328.714,
-          "sceneStart": 315.274,
-          "sceneEnd": 328.564
+          "voStart": 315.283,
+          "voDur": 12.999,
+          "end": 328.631,
+          "sceneStart": 315.133,
+          "sceneEnd": 328.481
         },
         {
           "id": "s29",
           "scene": "clubFrozen",
-          "voStart": 328.714,
-          "voDur": 10.02,
-          "end": 339.085,
-          "sceneStart": 328.564,
-          "sceneEnd": 338.935
+          "voStart": 328.631,
+          "voDur": 10.055,
+          "end": 339.036,
+          "sceneStart": 328.481,
+          "sceneEnd": 338.886
         },
         {
           "id": "s30",
           "scene": "boehlyDeal",
-          "voStart": 339.085,
+          "voStart": 339.036,
           "voDur": 12.15,
-          "end": 351.585,
-          "sceneStart": 338.935,
-          "sceneEnd": 351.435
+          "end": 351.536,
+          "sceneStart": 338.886,
+          "sceneEnd": 351.386
         },
         {
           "id": "s31",
           "scene": "frozenAccount",
-          "voStart": 351.585,
-          "voDur": 8.17,
-          "end": 361.105,
-          "sceneStart": 351.435,
-          "sceneEnd": 361.105
+          "voStart": 351.536,
+          "voDur": 8.152,
+          "end": 361.039,
+          "sceneStart": 351.386,
+          "sceneEnd": 361.039
         }
       ]
     },
     {
       "id": "ch7",
-      "start": 361.105,
+      "start": 361.039,
       "card": 2.6,
-      "end": 473.014,
+      "end": 473.022,
       "segments": [
         {
           "id": "s32",
           "scene": "whyFrozen",
-          "voStart": 363.705,
-          "voDur": 11.137,
-          "end": 375.192,
-          "sceneStart": 363.705,
-          "sceneEnd": 375.042
+          "voStart": 363.639,
+          "voDur": 11.151,
+          "end": 375.139,
+          "sceneStart": 363.639,
+          "sceneEnd": 374.989
         },
         {
           "id": "s33",
           "scene": "twoPositions",
-          "voStart": 375.192,
-          "voDur": 12.119,
-          "end": 387.661,
-          "sceneStart": 375.042,
-          "sceneEnd": 387.511
+          "voStart": 375.139,
+          "voDur": 12.154,
+          "end": 387.644,
+          "sceneStart": 374.989,
+          "sceneEnd": 387.494
         },
         {
           "id": "s34",
           "scene": "govJune2025",
-          "voStart": 387.661,
+          "voStart": 387.644,
           "voDur": 9.454,
-          "end": 397.465,
-          "sceneStart": 387.511,
-          "sceneEnd": 397.315
+          "end": 397.448,
+          "sceneStart": 387.494,
+          "sceneEnd": 397.298
         },
         {
           "id": "s35",
           "scene": "licenceDec2025",
-          "voStart": 397.465,
-          "voDur": 13.285,
-          "end": 411.101,
-          "sceneStart": 397.315,
-          "sceneEnd": 410.951
+          "voStart": 397.448,
+          "voDur": 13.263,
+          "end": 411.061,
+          "sceneStart": 397.298,
+          "sceneEnd": 410.911
         },
         {
           "id": "s36",
           "scene": "deadlineMarch2026",
-          "voStart": 411.101,
-          "voDur": 13.311,
-          "end": 424.762,
-          "sceneStart": 410.951,
-          "sceneEnd": 424.612
+          "voStart": 411.061,
+          "voDur": 13.335,
+          "end": 424.746,
+          "sceneStart": 410.911,
+          "sceneEnd": 424.596
         },
         {
           "id": "s37",
           "scene": "courtsWeb",
-          "voStart": 424.762,
-          "voDur": 16.682,
-          "end": 441.794,
-          "sceneStart": 424.612,
-          "sceneEnd": 441.644
+          "voStart": 424.746,
+          "voDur": 16.74,
+          "end": 441.835,
+          "sceneStart": 424.596,
+          "sceneEnd": 441.685
         },
         {
           "id": "s38",
           "scene": "october2026",
-          "voStart": 441.794,
+          "voStart": 441.835,
           "voDur": 15.468,
-          "end": 457.612,
-          "sceneStart": 441.644,
-          "sceneEnd": 457.462
+          "end": 457.654,
+          "sceneStart": 441.685,
+          "sceneEnd": 457.504
         },
         {
           "id": "s39",
           "scene": "statusNow",
-          "voStart": 457.612,
-          "voDur": 13.852,
-          "end": 473.014,
-          "sceneStart": 457.462,
-          "sceneEnd": 473.014
+          "voStart": 457.654,
+          "voDur": 13.819,
+          "end": 473.022,
+          "sceneStart": 457.504,
+          "sceneEnd": 473.022
         }
       ]
     },
     {
       "id": "ch8",
-      "start": 473.014,
+      "start": 473.022,
       "card": 2.6,
-      "end": 532.746,
+      "end": 532.752,
       "segments": [
         {
           "id": "s40",
           "scene": "recapJourney",
-          "voStart": 475.614,
+          "voStart": 475.622,
           "voDur": 11.308,
-          "end": 487.272,
-          "sceneStart": 475.614,
-          "sceneEnd": 487.122
+          "end": 487.28,
+          "sceneStart": 475.622,
+          "sceneEnd": 487.13
         },
         {
           "id": "s41",
           "scene": "wealthNow",
-          "voStart": 487.272,
-          "voDur": 12.84,
-          "end": 500.462,
-          "sceneStart": 487.122,
-          "sceneEnd": 500.312
+          "voStart": 487.28,
+          "voDur": 12.838,
+          "end": 500.468,
+          "sceneStart": 487.13,
+          "sceneEnd": 500.318
         },
         {
           "id": "s42",
           "scene": "returnAccount",
-          "voStart": 500.462,
+          "voStart": 500.468,
           "voDur": 11.804,
-          "end": 513.415,
-          "sceneStart": 500.312,
-          "sceneEnd": 513.265
+          "end": 513.422,
+          "sceneStart": 500.318,
+          "sceneEnd": 513.272
         },
         {
           "id": "s43",
           "scene": "finalQuestion",
-          "voStart": 513.415,
+          "voStart": 513.422,
           "voDur": 11.981,
-          "end": 529.746,
-          "sceneStart": 513.265,
-          "sceneEnd": 532.746
+          "end": 529.752,
+          "sceneStart": 513.272,
+          "sceneEnd": 532.752
         }
       ]
     }
