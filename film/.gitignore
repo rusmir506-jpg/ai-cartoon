@@ -6,3 +6,4 @@ __pycache__/
 public/audio/*.wav
 public/audio/music/
 research_commons*.txt
+film/out/

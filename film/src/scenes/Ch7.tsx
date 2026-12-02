@@ -201,9 +201,6 @@ export const CourtsWeb: React.FC = () => {
           </div>
         );
       })}
-      <div style={{position: 'absolute', left: cx - 70, top: 120, opacity: ease(f, a3, 20)}}>
-        <StarRing size={140} progress={ease(f, a3, 30)} />
-      </div>
       <SourceTag text="Источники: CURIA (пресс-релиз 124/26, 09.09.2026); The Moscow Times (23.04.2026); ESPN; Guardian" start={a1} />
     </AbsoluteFill>
   );
