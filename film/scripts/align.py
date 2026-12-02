@@ -54,9 +54,14 @@ def proportional(toks, dur):
     return res
 
 
-out = {}
+import sys
+ONLY = set(sys.argv[1:])  # optional: re-align only these segment ids, keep the rest
+WPATH = os.path.join(ROOT, "src/data/words.json")
+out = json.load(open(WPATH)) if ONLY and os.path.exists(WPATH) else {}
 for ch in script["chapters"]:
     for seg in ch["segments"]:
+        if ONLY and seg["id"] not in ONLY:
+            continue
         y, _ = librosa.load(os.path.join(ROOT, "public/audio/vo", f"{seg['id']}.wav"), sr=16000)
         dur = len(y) / 16000
         spoken = seg["tts"].replace("+", "").split()
@@ -81,4 +86,4 @@ for ch in script["chapters"]:
         out[seg["id"]] = [{"w": t, "s": round(a, 3), "e": round(b, 3)} for t, (a, b) in zip(toks, times)]
         print(seg["id"], f"{m}/{len(spoken)} spoken words matched", flush=True)
 
-json.dump(out, open(os.path.join(ROOT, "src/data/words.json"), "w"), ensure_ascii=False, indent=1)
+json.dump(out, open(WPATH, "w"), ensure_ascii=False, indent=1)
