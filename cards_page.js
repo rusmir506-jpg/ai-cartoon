@@ -15,6 +15,11 @@
       h += '<div class="ph' + (c.type === 'tips' ? ' blur' : '') + '" id="ph' + i + '_' + j + '"><img id="pi' + i + '_' + j + '" src="file://' + s.file + '" style="width:' + s.iw + 'px;height:' + s.ih + 'px' + (c.grade ? ';filter:' + c.grade + '!important' : '') + '"></div>';
     });
     h += '<div class="shade ' + (c.type || '') + '"></div>';
+    if (c.variant === 'stat') {
+      h += '<div class="stb">' + (c.nocount ? '<div class="stnum mt" id="sn' + i + '" style="font-size:24px;letter-spacing:.42em;text-transform:uppercase;font-style:normal">' + c.kick + '</div>' : '<div class="stnum" id="sn' + i + '">' + c.n + '</div>') +
+        '<div class="stv" id="sv' + i + '"><b id="sb' + i + '">' + (c.val !== undefined ? (c.pre || '') + '0' : c.hero) + '</b>' + (c.unit ? '<em>' + c.unit + '</em>' : '') + '</div>' +
+        '<div class="stn" id="sm' + i + '">' + c.name + '</div><div class="sts" id="ss' + i + '">' + c.sub + '</div></div>';
+    } else
     if (c.variant === 'quiet') {
       var qc = c.type === 'cover';
       h += '<div class="qs"></div><div class="qb">' + (qc
@@ -117,12 +122,18 @@
         if (c.anim && window.ANIM[c.anim]) { var ar = $('an' + i); if (!el._p) { window.ANIMH.prep(ar); el._p = 1; } window.ANIMH.run(ar, u); window.ANIM[c.anim].upd(ar, u); }
         $('tk' + i).style.strokeDashoffset = String((1 - tk) * 130);
       }
-      if (c.type === 'cover' && TL.style !== 'luxe' && c.variant !== 'ticket' && c.variant !== 'type' && c.variant !== 'quiet') {
+      if (c.type === 'cover' && TL.style !== 'luxe' && c.variant !== 'ticket' && c.variant !== 'type' && c.variant !== 'quiet' && c.variant !== 'stat') {
         if (TL.style === 'greek') {
           rv('a' + i, u, 0.3, 24);
           c.l1.split('').forEach(function (ch, k) { var e = $('lt' + i + '_' + k), o = out3((u - 0.55 - k * 0.18) / 0.6); e.style.opacity = o; e.style.transform = 'translateY(' + ((1 - o) * 70) + 'px) scale(' + (0.9 + 0.1 * o) + ')'; });
           var dl = 0.55 + c.l1.length * 0.18 + 0.2; rv('c' + i, u, dl, 30); rv('d' + i, u, dl + 0.5, 20);
         } else { rv('a' + i, u, 0.45, 30); rv('b' + i, u, 0.6, 60); rv('c' + i, u, 0.78, 40); rv('d' + i, u, 1.05, 24); rv('e' + i, u, 0.9, 0); var bdg = $('bd' + i); if (bdg) bdg.style.transform = 'rotate(' + (u * 9) + 'deg)'; }
+      }
+      if (c.variant === 'stat') {
+        rv('sn' + i, u, 0.3, 14);
+        var sv = $('sv' + i), so2 = out3((u - 0.45) / 0.6); sv.style.opacity = so2; sv.style.transform = 'translateY(' + ((1 - so2) * 50) + 'px)';
+        var sb = $('sb' + i); if (c.val !== undefined) { var k3 = out3((u - 0.5) / 1.3); sb.textContent = (c.pre || '') + String(Math.round(c.val * k3)).replace(/\B(?=(\d{3})+(?!\d))/g, ' '); } else sb.textContent = c.hero;
+        rv('sm' + i, u, 1.0, 20); rv('ss' + i, u, 1.25, 16);
       }
       if (c.variant === 'quiet') {
         rv('qa' + i, u, 0.4, 12); rv('qb' + i, u, 0.6, 26); rv('qc' + i, u, 1.1, 14);
@@ -142,13 +153,13 @@
         st.style.opacity = so * 0.95; st.style.transform = 'rotate(' + (-13 + (1 - so) * 22) + 'deg) scale(' + (1 + (1 - so) * 0.55) + ')';
         if (c.type === 'place') { var cn2 = out3((u - 1.3) / 1.0); $('av' + i).textContent = '+' + Math.round(c.air * cn2) + '°'; $('wv' + i).textContent = '+' + Math.round(c.water * cn2) + '°'; }
       }
-      if (c.type === 'place' && c.variant !== 'ticket' && c.variant !== 'type' && c.variant !== 'quiet') {
+      if (c.type === 'place' && c.variant !== 'ticket' && c.variant !== 'type' && c.variant !== 'quiet' && c.variant !== 'stat') {
         rv('n' + i, u, 0.35, 40); rv('nm' + i, u, 0.45, 170); rv('sb' + i, u, 0.72, 24);
         var ru = $('ru' + i), ro = out3((u - 0.85) / 0.5); ru.style.opacity = ro; ru.style.transform = 'scaleX(' + ro + ')';
         rv('tp' + i, u, 0.95, 24); var cn = out3((u - 0.95) / 1.0);
         $('av' + i).textContent = '+' + Math.round(c.air * cn) + '°'; $('wv' + i).textContent = '+' + Math.round(c.water * cn) + '°';
       }
-      if (c.type === 'fact' && c.variant !== 'ticket' && c.variant !== 'type' && c.variant !== 'quiet') { rv('n' + i, u, 0.35, 40); rv('nm' + i, u, 0.45, 170); rv('sb' + i, u, 0.75, 24); }
+      if (c.type === 'fact' && c.variant !== 'ticket' && c.variant !== 'type' && c.variant !== 'quiet' && c.variant !== 'stat') { rv('n' + i, u, 0.35, 40); rv('nm' + i, u, 0.45, 170); rv('sb' + i, u, 0.75, 24); }
       if (c.type === 'tips') { rv('t' + i, u, 0.4, 40); c.items.forEach(function (it, k) { rv('r' + i + '_' + k, u, 0.75 + 0.4 * k, 40); }); }
     });
     // overlays

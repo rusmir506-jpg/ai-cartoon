@@ -53,6 +53,15 @@ const css = `*{margin:0;padding:0;box-sizing:border-box}
 .qr{width:84px;height:1.5px;background:#fff;margin:30px 0 26px;transform-origin:0 50%;transform:scaleX(0)}
 .qc3{font-family:MT,sans-serif;font-weight:500;font-size:27px;letter-spacing:.3em;text-transform:uppercase;opacity:0}
 .c45 .qb{bottom:420px}
+.stb{position:absolute;left:72px;right:72px;bottom:225px;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.5)}
+.stnum{font-family:CG,serif;font-style:italic;font-weight:500;font-size:62px;line-height:1;opacity:0}
+.stv{font-family:OS,sans-serif;font-weight:700;font-size:250px;line-height:.92;letter-spacing:-.01em;opacity:0;margin-top:10px;white-space:nowrap}
+.stv em{font-style:normal;font-weight:600;font-size:96px;margin-left:16px;letter-spacing:0}
+.stn{font-family:OS,sans-serif;font-weight:600;font-size:60px;line-height:1.05;text-transform:uppercase;letter-spacing:.02em;margin-top:12px;opacity:0}
+.sts{font-family:MT,sans-serif;font-weight:400;font-size:33px;line-height:1.45;color:rgba(255,255,255,.9);max-width:880px;margin-top:22px;opacity:0}
+.c45 .stb{bottom:405px}
+.c45 .frm{top:333px;bottom:333px}
+.c45 .bd{top:340px}
 .ty-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,12,.34) 0%,rgba(8,10,12,0) 22%,rgba(8,10,12,0) 38%,rgba(8,10,12,.6) 64%,rgba(8,10,12,.92) 100%)}
 .tyn{position:absolute;left:46px;bottom:480px;font-family:TS,serif;font-size:560px;line-height:.78;color:transparent;-webkit-text-stroke:2.5px rgba(255,255,255,.55);letter-spacing:-.03em;opacity:0}
 .tyb{color:#fff;position:absolute;left:72px;right:72px;bottom:150px;text-shadow:0 2px 24px rgba(0,0,0,.5)}

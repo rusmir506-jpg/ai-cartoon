@@ -1,7 +1,7 @@
 {
   "name": "hotel_week_singapore",
   "renderer": "render_cards.js",
-  "style": "ticket",
+  "style": "cards",
   "hud": false,
   "voice": "FGY2WhTYpPnrIDTdsKH5",
   "model": "eleven_v3",
@@ -13,13 +13,12 @@
       "scene": "card",
       "card": {
         "type": "cover",
-        "kick": "каждую среду · Сингапур",
-        "l1": "Отель недели",
-        "l2": "Parkroyal Collection Pickering",
-        "variant": "quiet",
-        "grade": "saturate(1.2) contrast(1.08) brightness(1.02)",
-        "l2size": 64,
-        "l1size": 150
+        "variant": "frame",
+        "kick": "отель недели",
+        "l1": "Parkroyal",
+        "l2": "Collection Pickering",
+        "sub": "Сингапур",
+        "grade": "saturate(1.2) contrast(1.08) brightness(1.02)"
       },
       "photos": [
         {
@@ -41,10 +40,11 @@
       "card": {
         "type": "fact",
         "n": "01",
+        "variant": "stat",
+        "grade": "saturate(1.15) contrast(1.06) brightness(1.04)",
+        "hero": "WOHA",
         "name": "Отель-сад",
-        "sub": "Проект бюро WOHA: здание ярусами, а на террасах растут сады.",
-        "variant": "quiet",
-        "grade": "saturate(1.15) contrast(1.06) brightness(1.04)"
+        "sub": "Проект бюро WOHA: здание ярусами, а на террасах растут сады."
       },
       "photos": [
         {
@@ -70,10 +70,12 @@
       "card": {
         "type": "fact",
         "n": "02",
-        "name": "15 000 м² зелени",
-        "sub": "Около 15 000 м² садов и террас на ярусах здания.",
-        "variant": "quiet",
-        "grade": "saturate(1.3) contrast(1.1) brightness(1.04)"
+        "variant": "stat",
+        "grade": "saturate(1.3) contrast(1.1) brightness(1.04)",
+        "val": 15000,
+        "unit": "м²",
+        "name": "зелени",
+        "sub": "Около 15 000 м² садов и террас на ярусах здания."
       },
       "photos": [
         {
@@ -92,10 +94,11 @@
       "card": {
         "type": "fact",
         "n": "03",
-        "name": "367 номеров",
-        "sub": "367 номеров и люксов, 16 этажей. Открылся в 2013 году.",
-        "variant": "quiet",
-        "grade": "saturate(1.18) contrast(1.08) brightness(1.04)"
+        "variant": "stat",
+        "grade": "saturate(1.18) contrast(1.08) brightness(1.04)",
+        "val": 367,
+        "name": "номеров",
+        "sub": "Номера и люксы на 16 этажах. Открылся в 2013 году."
       },
       "photos": [
         {
@@ -121,10 +124,12 @@
       "card": {
         "type": "fact",
         "n": "04",
-        "name": "На границе районов",
-        "sub": "Между деловым районом Сингапура и Чайнатауном.",
-        "variant": "quiet",
-        "grade": "saturate(1.2) contrast(1.08) brightness(1.03)"
+        "variant": "stat",
+        "grade": "saturate(1.2) contrast(1.08) brightness(1.03)",
+        "val": 2,
+        "unit": "района",
+        "name": "Деловой и Чайнатаун",
+        "sub": "Отель стоит между деловым районом Сингапура и Чайнатауном."
       },
       "photos": [
         {
@@ -150,10 +155,12 @@
       "card": {
         "type": "fact",
         "n": "05",
-        "name": "Wellness на 5 этаже",
-        "sub": "На 5 этаже спа, спортзал, бассейн и сад, по данным отеля.",
-        "variant": "quiet",
-        "grade": "saturate(1.3) contrast(1.1) brightness(1.04)"
+        "variant": "stat",
+        "grade": "saturate(1.3) contrast(1.1) brightness(1.04)",
+        "val": 5,
+        "unit": "этаж",
+        "name": "Wellness",
+        "sub": "Спа, спортзал, бассейн и сад, по данным отеля."
       },
       "photos": [
         {
@@ -172,12 +179,15 @@
       "card": {
         "type": "fact",
         "n": "06",
-        "name": "Декабрь: тепло и дожди",
-        "sub": "Днём около +30°, ночью около +24°. Самый дождливый месяц: около 19 дней с дождём.",
-        "variant": "quiet",
+        "variant": "stat",
         "grade": "saturate(1.3) contrast(1.1) brightness(1.05)",
         "nocount": true,
-        "kick": "сезон"
+        "kick": "сезон",
+        "pre": "+",
+        "val": 30,
+        "unit": "°",
+        "name": "Декабрь: дожди",
+        "sub": "Днём около +30°, ночью около +24°. Около 19 дней с дождём."
       },
       "photos": [
         {
