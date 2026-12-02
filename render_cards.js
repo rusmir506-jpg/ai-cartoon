@@ -8,6 +8,7 @@ const TL = JSON.parse(fs.readFileSync(process.argv[2], 'utf8'));
 const OUT = process.argv[3], MODE = process.argv[4] || '';
 const FPS = 30, DUR = TL.duration;
 TL.beats.forEach(b => (b.shots || []).forEach(s => { s.file = path.resolve(s.file); if (s.frames) s.frames = path.resolve(s.frames); }));
+TL.beats.forEach(b => { if (b.card && b.card.still) b.card.still = path.resolve(b.card.still); });
 const F = 'file://' + path.resolve(__dirname, 'assets/fonts') + '/';
 const CYR = 'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116';
 const ff = (fam, file, w, st) => ['cyrillic', 'latin'].map(s => '@font-face{font-family:' + fam + ';font-weight:' + w + ';font-style:' + (st || 'normal') + ";src:url('" + F + file + '-' + s + '-' + w + '-' + (st || 'normal') + ".woff2') format('woff2');" + (s === 'cyrillic' ? 'unicode-range:' + CYR + ';' : '') + '}').join('');
@@ -62,6 +63,7 @@ const css = `*{margin:0;padding:0;box-sizing:border-box}
 .c45 .stb{bottom:405px}
 .c45 .frm{top:333px;bottom:333px}
 .c45 .bd{top:340px}
+.stl{position:absolute;inset:0;background-size:cover;background-position:center;z-index:6}
 .ty-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,12,.34) 0%,rgba(8,10,12,0) 22%,rgba(8,10,12,0) 38%,rgba(8,10,12,.6) 64%,rgba(8,10,12,.92) 100%)}
 .tyn{position:absolute;left:46px;bottom:480px;font-family:TS,serif;font-size:560px;line-height:.78;color:transparent;-webkit-text-stroke:2.5px rgba(255,255,255,.55);letter-spacing:-.03em;opacity:0}
 .tyb{color:#fff;position:absolute;left:72px;right:72px;bottom:150px;text-shadow:0 2px 24px rgba(0,0,0,.5)}

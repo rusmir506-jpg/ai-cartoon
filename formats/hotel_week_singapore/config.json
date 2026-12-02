@@ -13,12 +13,11 @@
       "scene": "card",
       "card": {
         "type": "cover",
-        "variant": "frame",
+        "variant": "still",
+        "still": "out/cover_parkroyal_916.png",
         "kick": "отель недели",
         "l1": "Parkroyal",
-        "l2": "Collection Pickering",
-        "sub": "Сингапур",
-        "grade": "saturate(1.2) contrast(1.08) brightness(1.02)"
+        "l2": "Collection Pickering"
       },
       "photos": [
         {
