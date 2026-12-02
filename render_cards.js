@@ -42,6 +42,17 @@ const css = `*{margin:0;padding:0;box-sizing:border-box}
 .c45 #top{top:330px}
 .c45 .tyb{bottom:405px}
 .c45 .tyn{bottom:735px}
+.qs{position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.24) 0%,rgba(0,0,0,0) 22%,rgba(0,0,0,0) 44%,rgba(8,10,12,.5) 72%,rgba(8,10,12,.8) 100%)}
+.qb{position:absolute;left:84px;right:84px;bottom:170px;color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.55),0 1px 3px rgba(0,0,0,.35)}
+.qk{display:flex;align-items:center;gap:26px;font-family:CG,serif;font-style:italic;font-weight:500;font-size:46px;line-height:1;opacity:0}
+.qk i{display:block;flex:1;height:1.5px;background:rgba(255,255,255,.7);max-width:640px}
+.qkc{font-family:MT,sans-serif;font-weight:500;font-size:23px;letter-spacing:.42em;text-transform:uppercase;color:rgba(255,255,255,.82);opacity:0}
+.qh{font-family:CG,serif;font-style:italic;font-weight:500;line-height:1;margin-top:20px;opacity:0;letter-spacing:-.005em}
+.qh.qt{font-size:96px}
+.qd{font-family:MT,sans-serif;font-weight:400;font-size:31px;line-height:1.5;color:rgba(255,255,255,.9);max-width:820px;margin-top:24px;opacity:0}
+.qr{width:84px;height:1.5px;background:#fff;margin:30px 0 26px;transform-origin:0 50%;transform:scaleX(0)}
+.qc3{font-family:MT,sans-serif;font-weight:500;font-size:27px;letter-spacing:.3em;text-transform:uppercase;opacity:0}
+.c45 .qb{bottom:420px}
 .ty-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,12,.34) 0%,rgba(8,10,12,0) 22%,rgba(8,10,12,0) 38%,rgba(8,10,12,.6) 64%,rgba(8,10,12,.92) 100%)}
 .tyn{position:absolute;left:46px;bottom:480px;font-family:TS,serif;font-size:560px;line-height:.78;color:transparent;-webkit-text-stroke:2.5px rgba(255,255,255,.55);letter-spacing:-.03em;opacity:0}
 .tyb{color:#fff;position:absolute;left:72px;right:72px;bottom:150px;text-shadow:0 2px 24px rgba(0,0,0,.5)}
