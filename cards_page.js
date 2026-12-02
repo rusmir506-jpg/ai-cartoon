@@ -17,8 +17,8 @@
     h += '<div class="shade ' + (c.type || '') + '"></div>';
     if (c.variant === 'type') {
       var yc = c.type === 'cover', yp = c.type === 'place';
-      h += '<div class="ty-sh"></div>' + (yc ? '' : '<div class="tyn" id="yn' + i + '">' + c.n + '</div>') +
-        '<div class="tyb"><div class="tyl" id="ya' + i + '">' + (yc ? c.kick : 'идея ' + c.n) + '</div>' +
+      h += '<div class="ty-sh"></div>' + (yc || c.nocount ? '' : '<div class="tyn" id="yn' + i + '">' + c.n + '</div>') +
+        '<div class="tyb"><div class="tyl" id="ya' + i + '">' + (yc || c.nocount ? c.kick : 'идея ' + c.n) + '</div>' +
         '<div class="tyt" id="yb' + i + '"' + (yc ? ' style="font-size:210px;line-height:.96;letter-spacing:.03em"' : (c.name.length > 12 ? ' style="font-size:82px"' : '')) + '>' + (yc ? c.l1 : c.name) + '</div>' +
         '<div class="tyr" id="yr' + i + '"></div>' +
         (yc ? '<div class="tyx" id="yc' + i + '">' + c.l2 + '</div>' : '<div class="tys" id="yc' + i + '">' + c.sub + '</div>' + (yp ? '<div class="tyt3" id="yd' + i + '"><div><small>днём</small><b id="av' + i + '">+0°</b></div><div><small>вода</small><b id="wv' + i + '">+0°</b></div></div>' : '')) +
@@ -67,7 +67,7 @@
     el.innerHTML = h; scenes.appendChild(el);
   });
   var dots = $('dots'); for (var k = 0; k < n - 1; k++) { var d = document.createElement('div'); d.className = 'dot'; d.id = 'dot' + k; dots.appendChild(d); }
-  var places = TL.beats.filter(function (b) { return b.card && (b.card.type === 'place' || b.card.type === 'fact'); }).length;
+  var places = TL.beats.filter(function (b) { return b.card && (b.card.type === 'place' || b.card.type === 'fact') && !b.card.nocount; }).length;
 
   function rv(id, u, delay, dy) { var e = $(id); if (!e) return; var o = out3((u - delay) / 0.6); e.style.opacity = o; e.style.transform = 'translateY(' + ((1 - o) * dy) + 'px)'; }
 
@@ -152,7 +152,7 @@
     var cur = -1; TL.beats.forEach(function (b, i) { var nx = (i + 1 < n) ? TL.beats[i + 1].t0 : E; if (t >= b.t0 + 0.25 && t < nx) cur = i; });
     var cb = cur >= 0 ? TL.beats[cur].card : null, cnt = $('cnt');
     $('top').style.color = (TL.theme === 'light' && cb && cb.anim) ? '#2A3F41' : '#fff'; $('top').style.textShadow = (TL.theme === 'light' && cb && cb.anim) ? 'none' : '';
-    if (cb && (cb.type === 'place' || cb.type === 'fact')) { cnt.textContent = cb.n + ' / 0' + places; cnt.style.opacity = 1; } else cnt.style.opacity = 0;
+    if (cb && (cb.type === 'place' || cb.type === 'fact') && !cb.nocount) { cnt.textContent = cb.n + ' / 0' + places; cnt.style.opacity = 1; } else cnt.style.opacity = 0;
     for (var k2 = 0; k2 < n - 1; k2++) {
       var bt = TL.beats[k2 + 1], nt = (k2 + 2 < n) ? TL.beats[k2 + 2].t0 : E;
       var s1 = clamp((t - (bt.t0 + 0.15)) / 0.3) * (1 - clamp((t - (nt + 0.15)) / 0.3));
