@@ -1,0 +1,32 @@
+{
+  "name": "billionaire-stories-abramovich",
+  "version": "1.0.0",
+  "private": true,
+  "description": "BILLIONAIRE STORIES — Roman Abramovich. Documentary film built with Remotion.",
+  "scripts": {
+    "studio": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts Film out/abramovich_documentary.mp4",
+    "thumbnail": "remotion still src/index.ts Thumbnail out/thumbnail_1280x720.png",
+    "intro": "remotion render src/index.ts ChannelIntro out/channel_intro.mp4"
+  },
+  "dependencies": {
+    "@fontsource/inter": "^5.1.0",
+    "@fontsource/jetbrains-mono": "^5.1.0",
+    "@fontsource/old-standard-tt": "^5.1.0",
+    "@fontsource/oswald": "^5.1.0",
+    "@fontsource/playfair-display": "^5.1.0",
+    "@remotion/bundler": "^4.0.548",
+    "@remotion/cli": "4.0.548",
+    "@remotion/renderer": "^4.0.548",
+    "react": "18.3.1",
+    "react-dom": "18.3.1",
+    "remotion": "4.0.548"
+  },
+  "devDependencies": {
+    "@types/react": "18.3.12",
+    "d3-geo": "^3.1.1",
+    "topojson-client": "^3.1.0",
+    "typescript": "5.6.3",
+    "world-atlas": "^2.0.2"
+  }
+}

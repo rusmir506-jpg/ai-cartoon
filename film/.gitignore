@@ -1,0 +1,8 @@
+node_modules/
+models/
+out/*.mp4
+!out/.gitkeep
+__pycache__/
+public/audio/*.wav
+public/audio/music/
+research_commons*.txt
