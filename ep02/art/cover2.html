@@ -1,0 +1,19 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Обложка серии 2</title>
+<style>html,body{margin:0;background:#000}#c{width:1080px;height:1920px}</style>
+<script src="../../ep01/art/lib.js"></script><script src="lib2.js"></script></head><body><div id="c"></div><script>
+const A=ART,B=ART2;
+const face=`<g transform="translate(-160,-60) scale(2.2)">${B.tech({brows:-0.8,mouthOpen:0.25,dark:0.2,look:{x:-0.2,y:0},lamp:1})}</g>`;
+document.getElementById('c').innerHTML=`<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920"><defs>${A.defsCommon()}
+<linearGradient id="fb" x1="0" y1="0" x2="0" y2="1"><stop offset="0.5" stop-color="#0b0f14" stop-opacity="0"/><stop offset="0.75" stop-color="#0b0f14" stop-opacity="1"/></linearGradient><clipPath id="tc"><rect width="1080" height="1150"/></clipPath></defs>
+<rect width="1080" height="1920" fill="#0b0f14"/>
+<g transform="translate(0,420)">${B.bgCockpit(0.4,5,22)}</g>
+<g clip-path="url(#tc)">${A.bgCabin(0.2)}<rect width="1080" height="1920" fill="#05080c" opacity="0.5"/>${face}<rect width="1080" height="1150" fill="url(#fb)"/></g>
+${A.screenFx(1080,1920)}
+<g font-family="Inter" text-anchor="middle" font-weight="900" stroke="#05070a" stroke-width="16" paint-order="stroke" stroke-linejoin="round">
+<text x="540" y="1010" font-size="128" fill="#fff">ВСЕ ЛЮДИ</text><text x="540" y="1140" font-size="128" fill="#ff6b5a">ИСЧЕЗЛИ</text></g>
+<g font-family="JetBrains Mono" font-weight="800" text-anchor="middle"><rect x="330" y="1180" width="420" height="70" fill="#0b0f14" fill-opacity="0.8" stroke="#f0d060" stroke-width="3"/>
+<text x="540" y="1227" font-size="34" fill="#f0d060">СЕРИЯ 2 · ПОЛОСА</text></g>
+${A.plates({where:'КАБИНА',when:'??:??',timer:'00:26',timerAlarm:true})}
+<g font-family="Inter" font-weight="900" text-anchor="middle" stroke="#05070a" stroke-width="12" paint-order="stroke">
+<text x="540" y="1540" font-size="60" fill="#7ee0a0">📻 «Света. Садитесь»</text><text x="540" y="1620" font-size="60" fill="#fff">Но папа исчез первым</text></g></svg>`;
+</script></body></html>

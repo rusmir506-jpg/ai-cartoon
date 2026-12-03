@@ -1,0 +1,50 @@
+ИСТОЧНИКИ — «ВСЕ ЛЮДИ ИСЧЕЗЛИ», серия 2 «Полоса»
+
+ЗВУКИ — все с лицензией CC0 1.0 (общественное достояние): https://creativecommons.org/publicdomain/zero/1.0/
+Лицензия проверена на странице каждого звука. Использованы превью-файлы MP3 с freesound.org. Чужой музыки нет.
+
+1. «Drone Like Growling Pad for Dark Ambient» — автор bassimat
+   https://freesound.org/people/bassimat/sounds/845391/
+   Лицензия: CC0 1.0. Где в ролике: мрачный фон под всей серией.
+
+2. «Airplane cabin ambience / atmosphere Airbus A330-300» — автор FillSoko
+   https://freesound.org/people/FillSoko/sounds/456092/
+   Лицензия: CC0 1.0. Где в ролике: гул салона (только частоты ниже 300 Гц).
+
+3. «Wind howling» — автор paf60
+   https://freesound.org/people/paf60/sounds/767148/
+   Лицензия: CC0 1.0. Где в ролике: шум ветра за стеклом в кабине.
+
+4. «Radio static.aif» — автор carroll27
+   https://freesound.org/people/carroll27/sounds/151903/
+   Лицензия: CC0 1.0. Где в ролике: щелчки и шипение рации, эфир под голосом папы.
+
+5. «heavy_breathing_1.wav» — автор ShaneF91
+   https://freesound.org/people/ShaneF91/sounds/386573/
+   Лицензия: CC0 1.0. Где в ролике: воспоминание о дыхании в рации.
+
+6. «Opening and closing a small metal hatch» — автор Irolan
+   https://freesound.org/people/Irolan/sounds/488221/
+   Лицензия: CC0 1.0. Где в ролике: скрип люка и техник, вылезающий из него.
+
+7. «SLOW HEARTBEAT» — автор daandraait
+   https://freesound.org/people/daandraait/sounds/249716/
+   Лицензия: CC0 1.0. Где в ролике: сердцебиение на «Где мой папа?» и при огнях полосы.
+
+8. «Door_Unlocking.wav» — автор IPaddeh
+   https://freesound.org/people/IPaddeh/sounds/422852/
+   Лицензия: CC0 1.0. Где в ролике: замок двери кабины.
+
+9. «Bag Rustle.wav» — автор binxa
+   https://freesound.org/people/binxa/sounds/595827/
+   Лицензия: CC0 1.0. Где в ролике: сумка, поднятая как щит; Техник хватает за руку.
+
+СВОИ ЗВУКИ
+Писк кнопок кодового замка, сигнал «мало топлива» и тихий сигнал в кабине синтезированы кодом (ep02/sound/mix.py).
+
+ГОЛОСА
+ElevenLabs (elevenlabs.io), модель eleven_v3, встроенные голоса: Jessica (Света), Bill (Техник), Will (Курьер), Brian (папа, с эффектом рации).
+Бесплатный тариф: в описании указываем «Озвучка: ElevenLabs», коммерческое использование не разрешено.
+
+ГРАФИКА
+Нарисована с нуля кодом (SVG): ep01/art/lib.js, ep02/art/lib2.js. Шрифты Inter и JetBrains Mono (SIL OFL).
