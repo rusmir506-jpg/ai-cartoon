@@ -497,5 +497,5 @@
     return s + `</g>`;
   }
 
-  root.ART = { C, defsCommon, screenFx, sveta, courier, plates, bgHall, bgCabin, bgWindow, bgCockpitDoor, bgSeatScreen, bgHatch, subtitle, shade };
+  root.ART = { eye, mouth, splitGrad, C, defsCommon, screenFx, sveta, courier, plates, bgHall, bgCabin, bgWindow, bgCockpitDoor, bgSeatScreen, bgHatch, subtitle, shade };
 })(typeof window !== 'undefined' ? window : globalThis);

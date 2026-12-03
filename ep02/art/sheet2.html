@@ -1,0 +1,22 @@
+<!doctype html><html lang="ru"><head><meta charset="utf-8"><title>Серия 2 — новые герои и фоны</title>
+<style>body{margin:0;background:#0e1218;color:#dfe6ee;font-family:Inter;width:2400px}h1{font:900 60px Inter;margin:40px 60px 10px}
+.row{display:flex;gap:26px;margin:20px 60px;flex-wrap:wrap}.card{background:#151b24;border:1px solid #273140;padding:14px}.card h3{font:800 28px Inter;margin:10px 4px 2px}.card p{font:500 20px 'JetBrains Mono';color:#8fa0b4;margin:4px}</style>
+<script src="../../ep01/art/lib.js"></script><script src="lib2.js"></script></head><body>
+<h1>Серия 2 «Полоса» · новый герой и места</h1><div class="row" id="r1"></div><div class="row" id="r2"></div>
+<script>
+const A=ART,B=ART2;
+const sv=(w,h,vb,inner,vw,vh)=>`<svg width="${w}" height="${h}" viewBox="${vb}"><defs>${A.defsCommon()}</defs>${inner}${A.screenFx(vw,vh)}</svg>`;
+const pb=(l)=>`<rect width="600" height="800" fill="#1e2632"/><circle cx="${l<0?60:540}" cy="200" r="260" fill="#f2b56b" opacity="0.16" filter="url(#soft30)"/>`;
+const card=(t,n,i)=>`<div class="card">${i}<h3>${t}</h3><p>${n}</p></div>`;
+document.getElementById('r1').innerHTML=
+ card('Техник, ~55','комбинезон · перчатки · папин пропуск «СОКОЛОВ · ДИСПЕТЧЕР»',sv(480,640,'0 0 600 800',pb(1)+B.tech({look:{x:-0.3,y:0}}),600,800))+
+ card('Техник в тени','шепчет «Не отвечай»',sv(480,640,'0 0 600 800',pb(1)+B.tech({brows:-0.6,mouthOpen:0.3,dark:0.35,look:{x:-0.6,y:0}}),600,800))+
+ card('Пропуск крупно','намёк на финал',sv(480,640,'300 500 300 400',pb(1)+B.tech({}),600,800));
+const f=(t,n,x)=>card(t,n,sv(340,604,'0 0 1080 1920',x+A.plates({where:'БОРТ',when:'??:??',timer:'00:30',timerAlarm:true}),1080,1920));
+document.getElementById('r2').innerHTML=
+ f('Рука с рацией','крючок серии',B.hatchWithRadio(0.3,1,1,true))+
+ f('Код на двери','дверь открывается',B.keypadDoor(0.3,4,0.45))+
+ f('Кабина','пусто · штурвал сам',B.bgCockpit(0.3,-8,0))+
+ f('Огни полосы','в чёрном городе',B.bgCockpit(0.3,4,22))+
+ f('Рация: «папа»','голос в эфире',B.radioClose(0.3,0.8,true));
+</script></body></html>
