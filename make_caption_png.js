@@ -7,18 +7,22 @@ const F = 'file://' + path.resolve(__dirname, 'assets/fonts') + '/';
 const CYR = 'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116';
 const face = (fam, file, w, st = 'normal') => ['cyrillic', 'latin'].map(s =>
   `@font-face{font-family:'${fam}';font-weight:${w};font-style:${st};src:url('${F}${file}-${s}-${w}-${st}.woff2') format('woff2');` + (s === 'cyrillic' ? `unicode-range:${CYR};` : '') + '}').join('');
-const CSS = `${face('CG','cormorant-garamond',500,'italic')}${face('TS','tenor-sans',400)}
+const EM = 'file://' + path.resolve(__dirname, 'assets/emoji/1f60d.png');
+const CSS = `${face('CG','cormorant-garamond',500,'italic')}${face('CG','cormorant-garamond',600,'italic')}
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
-.sh{position:absolute;left:0;right:0;bottom:0;height:1050px;background:linear-gradient(180deg,rgba(6,9,12,0),rgba(6,9,12,.42) 45%,rgba(6,9,12,.72))}
+.sh{position:absolute;left:0;right:0;bottom:0;height:1300px;background:linear-gradient(180deg,rgba(6,9,12,0),rgba(6,9,12,.3) 45%,rgba(6,9,12,.6))}
 .top{position:absolute;left:0;right:0;top:0;height:330px;background:linear-gradient(180deg,rgba(6,9,12,.32),rgba(6,9,12,0))}
+.dk{position:absolute;left:0;right:0;top:700px;height:760px;background:radial-gradient(ellipse 70% 50% at 50% 50%,rgba(6,9,12,.5),rgba(6,9,12,0))}
 .wm{position:absolute;left:64px;top:84px;font:italic 500 58px/1 CG;color:#F5F3EE;text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.q{position:absolute;left:72px;right:72px;bottom:230px;text-align:center;color:#F5F3EE;text-shadow:0 2px 22px rgba(0,0,0,.75),0 0 8px rgba(0,0,0,.5),0 1px 2px rgba(0,0,0,.5)}
-.q .r{width:84px;height:2px;background:rgba(245,243,238,.9);margin:0 auto 34px}
-.q div.l{font:400 56px/1.28 TS;letter-spacing:.04em;text-transform:uppercase;white-space:nowrap}`;
+.q{position:absolute;left:70px;right:70px;bottom:720px;text-align:center;color:#fff;font-family:CG,serif;font-style:italic;font-weight:600;text-shadow:0 2px 26px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.55)}
+.q .l{font-size:88px;line-height:1.1;white-space:nowrap}
+.q .big{font-size:132px;font-weight:600;line-height:1.05;margin-top:10px;white-space:nowrap}
+.q .em{margin-top:34px;display:flex;justify-content:center;gap:18px}
+.q .em img{width:96px;height:96px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}`;
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  fs.writeFileSync('/tmp/_cap.html', `<meta charset="utf-8"><style>${CSS}</style><div class="top"></div><div class="sh"></div><div class="wm">InVoyage</div><div class="q"><div class="r"></div>${TEXT.split('|').map(l => `<div class="l">${l}</div>`).join('')}</div>`);
+  fs.writeFileSync('/tmp/_cap.html', `<meta charset="utf-8"><style>${CSS}</style><div class="top"></div><div class="sh"></div><div class="dk"></div><div class="wm">InVoyage</div><div class="q">${TEXT.split('|').slice(0, -1).map(l => `<div class="l">${l}</div>`).join('')}<div class="big">${TEXT.split('|').slice(-1)[0]}</div><div class="em"><img src="${EM}"><img src="${EM}"><img src="${EM}"></div></div>`);
   await p.goto('file:///tmp/_cap.html'); await p.evaluate(() => document.fonts.ready);
-  await p.waitForFunction(() => document.fonts.status === 'loaded'); await p.waitForTimeout(300);
+  await p.waitForFunction(() => document.fonts.status === 'loaded' && [...document.images].every(i => i.complete)); await p.waitForTimeout(300);
   await p.screenshot({ path: OUT, omitBackground: true }); await b.close();
 })();
