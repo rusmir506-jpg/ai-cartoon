@@ -16,14 +16,14 @@ const CSS = `${face('CG','cormorant-garamond',500,'italic')}${face('CG','cormora
 .wm{position:absolute;left:64px;top:84px;font:italic 500 58px/1 CG;color:#F5F3EE;text-shadow:0 2px 14px rgba(0,0,0,.5)}
 .q{position:absolute;left:70px;right:70px;bottom:840px;text-align:left;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.8),0 0 8px rgba(0,0,0,.5)}
 .q .l{font-family:CG,serif;font-style:italic;font-weight:600;font-size:68px;line-height:1.14;white-space:nowrap}
-.q .big{font-family:OS,sans-serif;font-weight:700;font-size:112px;line-height:1.15;letter-spacing:.01em;text-transform:uppercase;margin-top:14px;white-space:nowrap;display:flex;align-items:center;gap:.08em}
+.q .big{font-family:OS,sans-serif;font-weight:700;font-size:138px;line-height:1.1;letter-spacing:.01em;text-transform:uppercase;margin-top:16px;white-space:nowrap;display:flex;align-items:center;gap:.08em}
 .q .big img{width:.92em;height:.92em;filter:drop-shadow(0 3px 8px rgba(0,0,0,.35));flex:none}
 .q .big span{margin-right:.1em}
 .q .em{margin-top:30px;display:flex;justify-content:flex-start;gap:16px}
 .q .em img{width:92px;height:92px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}`;
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
-  fs.writeFileSync('/tmp/_cap.html', `<meta charset="utf-8"><style>${CSS}</style><div class="top"></div><div class="sh"></div><div class="dk"></div><div class="wm">InVoyage</div><div class="q">${TEXT.split('|').slice(0, -1).map(l => `<div class="l">${l}</div>`).join('')}<div class="big"><span>${TEXT.split('|').slice(-1)[0]}</span><img src="${EM}"><img src="${EM}"><img src="${EM}"></div></div>`);
+  fs.writeFileSync('/tmp/_cap.html', `<meta charset="utf-8"><style>${CSS}</style><div class="top"></div><div class="sh"></div><div class="dk"></div><div class="wm">InVoyage</div><div class="q">${TEXT.split('|').slice(0, -1).map(l => `<div class="l">${l}</div>`).join('')}<div class="big"><span>${TEXT.split('|').slice(-1)[0]}</span><img src="${EM}"></div></div>`);
   await p.goto('file:///tmp/_cap.html'); await p.evaluate(() => document.fonts.ready);
   await p.waitForFunction(() => document.fonts.status === 'loaded' && [...document.images].every(i => i.complete)); await p.waitForTimeout(300);
   await p.screenshot({ path: OUT, omitBackground: true }); await b.close();
