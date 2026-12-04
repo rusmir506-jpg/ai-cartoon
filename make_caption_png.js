@@ -8,17 +8,17 @@ const CYR = 'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116';
 const face = (fam, file, w, st = 'normal') => ['cyrillic', 'latin'].map(s =>
   `@font-face{font-family:'${fam}';font-weight:${w};font-style:${st};src:url('${F}${file}-${s}-${w}-${st}.woff2') format('woff2');` + (s === 'cyrillic' ? `unicode-range:${CYR};` : '') + '}').join('');
 const EM = 'file://' + path.resolve(__dirname, 'assets/emoji/1f60d.png');
-const CSS = `${face('CG','cormorant-garamond',500,'italic')}${face('CG','cormorant-garamond',600,'italic')}
+const CSS = `${face('CG','cormorant-garamond',500,'italic')}${face('CG','cormorant-garamond',600,'italic')}${face('OS','oswald',700)}
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
-.sh{position:absolute;left:0;right:0;bottom:0;height:1300px;background:linear-gradient(180deg,rgba(6,9,12,0),rgba(6,9,12,.3) 45%,rgba(6,9,12,.6))}
-.top{position:absolute;left:0;right:0;top:0;height:330px;background:linear-gradient(180deg,rgba(6,9,12,.32),rgba(6,9,12,0))}
-.dk{position:absolute;left:0;right:0;top:700px;height:760px;background:radial-gradient(ellipse 70% 50% at 50% 50%,rgba(6,9,12,.5),rgba(6,9,12,0))}
+.sh{position:absolute;left:0;right:0;bottom:0;height:1400px;background:linear-gradient(180deg,rgba(6,9,12,0),rgba(6,9,12,.45) 38%,rgba(6,9,12,.8))}
+.top{position:absolute;left:0;right:0;top:0;height:330px;background:linear-gradient(180deg,rgba(6,9,12,.38),rgba(6,9,12,0))}
+.dk{position:absolute;left:0;right:0;top:640px;height:900px;background:radial-gradient(ellipse 80% 52% at 50% 50%,rgba(6,9,12,.55),rgba(6,9,12,0))}
 .wm{position:absolute;left:64px;top:84px;font:italic 500 58px/1 CG;color:#F5F3EE;text-shadow:0 2px 14px rgba(0,0,0,.5)}
-.q{position:absolute;left:70px;right:70px;bottom:720px;text-align:center;color:#fff;font-family:CG,serif;font-style:italic;font-weight:600;text-shadow:0 2px 26px rgba(0,0,0,.85),0 0 10px rgba(0,0,0,.6),0 1px 3px rgba(0,0,0,.55)}
-.q .l{font-size:88px;line-height:1.1;white-space:nowrap}
-.q .big{font-size:132px;font-weight:600;line-height:1.05;margin-top:10px;white-space:nowrap}
-.q .em{margin-top:34px;display:flex;justify-content:center;gap:18px}
-.q .em img{width:96px;height:96px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}`;
+.q{position:absolute;left:70px;right:70px;bottom:700px;text-align:left;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.8),0 0 8px rgba(0,0,0,.5)}
+.q .l{font-family:CG,serif;font-style:italic;font-weight:600;font-size:68px;line-height:1.14;white-space:nowrap}
+.q .big{font-family:OS,sans-serif;font-weight:700;font-size:158px;line-height:1;letter-spacing:.01em;text-transform:uppercase;margin-top:18px;white-space:nowrap}
+.q .em{margin-top:30px;display:flex;justify-content:flex-start;gap:16px}
+.q .em img{width:92px;height:92px;filter:drop-shadow(0 4px 10px rgba(0,0,0,.35))}`;
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   fs.writeFileSync('/tmp/_cap.html', `<meta charset="utf-8"><style>${CSS}</style><div class="top"></div><div class="sh"></div><div class="dk"></div><div class="wm">InVoyage</div><div class="q">${TEXT.split('|').slice(0, -1).map(l => `<div class="l">${l}</div>`).join('')}<div class="big">${TEXT.split('|').slice(-1)[0]}</div><div class="em"><img src="${EM}"><img src="${EM}"><img src="${EM}"></div></div>`);
