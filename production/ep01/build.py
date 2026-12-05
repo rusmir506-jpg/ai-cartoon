@@ -48,4 +48,24 @@ with open(os.path.join(HERE, "prompts.json"), "w") as f:
     json.dump(rows, f, ensure_ascii=False, indent=1)
 with open(os.path.join(HERE, "shotlist.csv"), "w", newline="") as f:
     w = csv.DictWriter(f, fieldnames=list(rows[0].keys())); w.writeheader(); w.writerows(rows)
+# --- Адаптация под выбранный стек: Midjourney (ключевые кадры) + Kling (image-to-video) ---
+REF = {"TIKHON": "<URL_TIKHON_SHEET>", "PING": "<URL_PING_SHEET>", "LYOVA": "<URL_LYOVA_SHEET>",
+       "LADA_BACK": "<URL_LADA_SHEET>"}
+with open(os.path.join(HERE, "prompts_midjourney.txt"), "w") as f:
+    f.write("# Midjourney: заменить <URL_...> на ссылки утверждённых модельных листов и стиль-кадра.\n"
+            "# --sref = стиль-референс (утверждённый кадр 1.06), --oref = главный персонаж кадра.\n\n")
+    for s_, r in zip(SHOTS, rows):
+        main = next((c for c in s_["chars"] if c in REF), None)
+        sref = "<URL_STYLE_STERILE>" if s_["mode"] == "sterile" else "<URL_STYLE_LIVE>"
+        tail = f" --ar 16:9 --sref {sref}" + (f" --oref {REF[main]} --ow 100" if main else "")
+        neg = " --no " + NEG.replace(", ", ", ") if r["negative_prompt"] else ""
+        f.write(f"[{r['id']}] {r['image_prompt'].replace(', 16:9', '')}{tail}{neg}\n\n")
+with open(os.path.join(HERE, "kling_jobs.csv"), "w", newline="") as f:
+    w = csv.writer(f); w.writerow(["shot", "keyframe_file", "clip_seconds", "trim_to", "prompt", "negative_prompt"])
+    for r in rows:
+        if r["id"] in ("T.01", "10.02", "8.06"): continue   # графика / вспышка — без видеогенерации
+        clip = 5 if r["dur"] <= 5 else 10
+        w.writerow([r["id"], f"ep01_{r['id']}.png", clip, r["dur"],
+                    r["motion_prompt"] + ", 2D hand-drawn animation, keep character design consistent",
+                    "3D, photorealistic, morphing face, extra limbs, flicker, camera shake"])
 print(len(rows), "shots,", tc(t))
