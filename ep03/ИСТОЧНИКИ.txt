@@ -1,0 +1,38 @@
+ИСТОЧНИКИ — «ВСЕ ЛЮДИ ИСЧЕЗЛИ», серия 3 «Ответ»
+
+ЗВУКИ — все с лицензией CC0 1.0 (общественное достояние): https://creativecommons.org/publicdomain/zero/1.0/
+Лицензия проверена на странице каждого звука. Использованы превью-файлы MP3 с freesound.org. Чужой музыки нет.
+
+1. «Drone Like Growling Pad for Dark Ambient» — автор bassimat
+   https://freesound.org/people/bassimat/sounds/845391/
+   Лицензия: CC0 1.0. Где в ролике: мрачный фон под всей серией.
+
+2. «Airplane cabin ambience / atmosphere Airbus A330-300» — автор FillSoko
+   https://freesound.org/people/FillSoko/sounds/456092/
+   Лицензия: CC0 1.0. Где в ролике: гул салона (только частоты ниже 300 Гц), громче при снижении.
+
+3. «Wind howling» — автор paf60
+   https://freesound.org/people/paf60/sounds/767148/
+   Лицензия: CC0 1.0. Где в ролике: ветер за стеклом в кабине.
+
+4. «Radio static.aif» — автор carroll27
+   https://freesound.org/people/carroll27/sounds/151903/
+   Лицензия: CC0 1.0. Где в ролике: шипение эфира и щелчки раций.
+
+5. «SLOW HEARTBEAT» — автор daandraait
+   https://freesound.org/people/daandraait/sounds/249716/
+   Лицензия: CC0 1.0. Где в ролике: сердцебиение в напряжённых моментах.
+
+6. «Bag Rustle.wav» — автор binxa
+   https://freesound.org/people/binxa/sounds/595827/
+   Лицензия: CC0 1.0. Где в ролике: сумку прижимают и открывают.
+
+СВОИ ЗВУКИ
+Тревожный сигнал при снижении, глухие удары гаснущих огней и писк рации в сумке синтезированы кодом (ep03/sound/mix.py).
+
+ГОЛОСА
+ElevenLabs (elevenlabs.io), модель eleven_v3, встроенные голоса: Jessica (Света), Bill (Техник), Will (Курьер), Brian (оба «папы»: ложный — с эффектом рации, настоящий — шёпот).
+Бесплатный тариф: в описании указываем «Озвучка: ElevenLabs», коммерческое использование не разрешено.
+
+ГРАФИКА
+Нарисована с нуля кодом (SVG): ep01/art/lib.js, ep02/art/lib2.js, ep03/art/lib3.js. Шрифты Inter, JetBrains Mono (SIL OFL), DejaVu Serif (свободная лицензия).
