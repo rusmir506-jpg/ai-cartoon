@@ -6,15 +6,15 @@ const F = 'file://' + path.resolve(__dirname, 'assets/fonts') + '/';
 const CYR = 'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116';
 const face = (fam, file, w, st = 'normal') => ['cyrillic', 'latin'].map(s =>
   `@font-face{font-family:'${fam}';font-weight:${w};font-style:${st};src:url('${F}${file}-${s}-${w}-${st}.woff2') format('woff2');` + (s === 'cyrillic' ? `unicode-range:${CYR};` : '') + '}').join('');
-const CSS = `${face('CG','cormorant-garamond',500,'italic')}${face('TS','tenor-sans',400)}
+const CSS = `${face('CG','cormorant-garamond',500,'italic')}${face('OS','oswald',700)}
 *{margin:0;padding:0;box-sizing:border-box}html,body{width:1080px;height:1920px;overflow:hidden;background:transparent}
 .top{position:absolute;left:0;right:0;top:0;height:300px;background:linear-gradient(180deg,rgba(6,9,12,.32),rgba(6,9,12,0))}
 .sh{position:absolute;left:0;right:0;top:760px;height:860px;background:linear-gradient(180deg,rgba(6,9,12,0),rgba(6,9,12,.6) 38%,rgba(6,9,12,.6) 64%,rgba(6,9,12,0))}
 .wm{position:absolute;left:64px;top:84px;font:italic 500 58px/1 CG;color:#F5F3EE;text-shadow:0 2px 14px rgba(0,0,0,.5)}
 .t{position:absolute;left:60px;right:60px;top:1190px;transform:translateY(-50%);text-align:center;color:#fff;text-transform:uppercase;text-shadow:0 2px 16px rgba(0,0,0,.9),0 0 6px rgba(0,0,0,.6)}
-.t .h{font:400 40px/1.4 TS;letter-spacing:.16em}
-.t .r{width:90px;height:2px;background:rgba(255,255,255,.85);margin:30px auto 34px}
-.t .l{font:400 38px/1.9 TS;letter-spacing:.12em;white-space:nowrap}`;
+.t .h{font:700 62px/1.15 OS;letter-spacing:.04em}
+.t .r{width:90px;height:2px;background:rgba(255,255,255,.85);margin:26px auto 30px}
+.t .l{font:700 50px/1.55 OS;letter-spacing:.03em;white-space:nowrap}`;
 const L = ['1. Трип в Мексику', '2. Другой трип в Мексику', '3. Деньги для Мексики'];
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
