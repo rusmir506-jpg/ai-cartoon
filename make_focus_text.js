@@ -15,7 +15,7 @@ const CSS = `${face('CG','cormorant-garamond',500,'italic')}${face('TS','tenor-s
 .t .h{font:400 40px/1.4 TS;letter-spacing:.16em}
 .t .r{width:90px;height:2px;background:rgba(255,255,255,.85);margin:30px auto 34px}
 .t .l{font:400 38px/1.9 TS;letter-spacing:.12em;white-space:nowrap}`;
-const L = ['1. Трип в Сен-Тропе', '2. Другой трип в Сен-Тропе', '3. Деньги для Сен-Тропе'];
+const L = ['1. Трип в Мексику', '2. Другой трип в Мексику', '3. Деньги для Мексики'];
 (async () => {
   const b = await chromium.launch(), p = await b.newPage({ viewport: { width: 1080, height: 1920 } });
   fs.writeFileSync('/tmp/_f.html', `<meta charset="utf-8"><style>${CSS}</style><div class="top"></div><div class="sh"></div><div class="wm">InVoyage</div><div class="t"><div class="h">3 вещи для фокуса</div><div class="h">на 2027</div><div class="r"></div>${L.map(l => `<div class="l">${l}</div>`).join('')}</div>`);

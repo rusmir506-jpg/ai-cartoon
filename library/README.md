@@ -32,6 +32,9 @@ Slices are small (720x421 or 1179x693): use as a band or small element, not full
 
 Locations (from the owner's iPhone Photos screenshots, 2026-12-02): lilies (phuket_lilies_a/b, 2023-01-07): area Thep Krasattri, Thalang District (venue name not shown); elephant (phuket_elephant, 2023-01-28): Phuket Nature Elephant Reserve; pool_pier (2023-01-29): Thalang District, Choeng Thale, next to Bangtao Beach (venue name not shown); wake park video v5 (2023-01-28): Phuket Water Ski Cableway, near Loch Palm Golf Club, Kathu. Video GPS in the originals: catamaran v2/v3 about 8.07N 98.45E in Phang Nga Bay (no venue name); v4 elephant trunk about 7.98N 98.33E; v1 night window about 7.99N 98.30E. Venue names given by the owner: pool_pier is The Lazy Coconut (Bangtao); lilies is Ma Doo Bua Cafe (Thep Krasattri). Not known: karst_bay, pool_sofas, garden_dusk, garden_night.
 
+## 2026-12-07 Mexico (5 photos)
+`photos/mexico_*.jpg`: cenote_boat and flamingos (full-size versions of the 2026-12-01 collage shots), sky_sea_hotel (view of the sea from a hotel, Cancun area), sunrise_palms (sunrise over the sea and palms), mall_canal (shopping centre with a canal; a cancunvisitor.com sign bottom-left and a guard, crop to the right side).
+
 ## Before using a photo in a video
 - Skip frames with readable car plates, names on receipts or cups, and recognisable people.
 - Photos that look AI-generated should not be used if the video claims "real photos".
