@@ -133,6 +133,28 @@ elif EP == 5:
     k_ = LS[17] + .5
     while k_ < TOTAL - 1: sfx('thud', k_, SFX_LUFS - 5, length=.6); k_ += 1.05
 
+elif EP == 6:
+    amb('river', 0, LE[3], AMB_LUFS); amb('rain', 0, LE[2], AMB_LUFS - 5)
+    amb('engine', LS[1], LE[3], AMB_LUFS - 3, .8, .6)
+    sfx('roar', W(2, 'всех') - .2, SFX_LUFS - 4, length=3.5, fo=1.2)
+    for k in range(4): sfx('thud', LS[2] + 1.2 + k * 1.05, SFX_LUFS - 6, length=.6)
+    amb('steps', W(3, 'побежали') - .3, W(3, 'вершинин'), AMB_LUFS + 4, .1, .3)
+    amb('heartbeat', W(3, 'вершинин'), LE[3], AMB_LUFS + 3, .2, .5)
+    sfx('buzz', W(4, 'шёпот') - .3, SFX_LUFS - 8, length=1.5, fo=.6)
+    amb('steps', LS[5], LE[6], AMB_LUFS + 3, .2, .3); amb('wind', LS[5], LE[5], AMB_LUFS - 3)
+    sfx('lighter', LS[6] + .1)
+    for k in range(4): sfx('thud', W(6, 'дрожал') - .2 + k * .9, SFX_LUFS - 5, length=.6)
+    amb('hum', LS[7], LE[10], AMB_LUFS - 4)
+    amb('lullaby', W(7, 'повтор'), LE[9], AMB_LUFS - 1, .5, 1.0)
+    sfx('roar', W(8, 'лёг') - .2, SFX_LUFS - 9, length=3, fo=1.5); sfx('thud', W(8, 'лёг') + .4, SFX_LUFS - 3, length=1)
+    amb('heartbeat', LS[9], LE[9], AMB_LUFS + 2, .3, .5)
+    amb('lullaby', W(10, 'запела') - .1, LE[14], AMB_LUFS + 3, .6, 1.5)
+    sfx('growl', W(11, 'второй'), SFX_LUFS - 9, length=2.2, fo=1)
+    sfx('thud', W(14, 'уснул') + .3, SFX_LUFS - 7, length=1)
+    amb('wind', LS[15], LE[15], AMB_LUFS - 4)
+    amb('wind', LS[17], LE[17], AMB_LUFS - 5); sfx('sprinkler', LS[17] + .2, SFX_LUFS - 10, length=2.5, fo=1)
+    amb('river', LS[18], TOTAL - .3, AMB_LUFS - 2); sfx('bubbles', W(18, 'спит') - .2, SFX_LUFS - 8, length=2, fo=1)
+
 # ---- голос: −16 LUFS ----
 voice = WORK / f'voice{EP}.wav'
 run('ffmpeg', '-loglevel', 'error', '-y', '-i', str(EPD / 'voice_harry.mp3'), '-af', f'loudnorm=I={VOICE_LUFS}:TP=-2:LRA=11,aresample=44100', '-ac', '2', str(voice))
@@ -160,7 +182,7 @@ m = json.loads(st[st.rindex('{'):st.rindex('}') + 1])
 fin = WORK / f'final{EP}.wav'
 run('ffmpeg', '-loglevel', 'error', '-y', '-i', str(pre), '-af',
     f"loudnorm=I=-14:TP=-1.5:LRA=11:measured_I={m['input_i']}:measured_TP={m['input_tp']}:measured_LRA={m['input_lra']}:measured_thresh={m['input_thresh']}:offset={m['target_offset']}:linear=true,aresample=44100", str(fin))
-names = {1: 'Завод', 2: 'Мост', 3: 'Кафедра', 4: 'Колыбельная', 5: 'Запись'}
+names = {1: 'Завод', 2: 'Мост', 3: 'Кафедра', 4: 'Колыбельная', 5: 'Запись', 6: 'Река_финал'}
 out = EPD / f'ГИГАНТСКИЕ_МУТАНТЫ_серия_{EP}_{names[EP]}.mp4'
 run('ffmpeg', '-loglevel', 'error', '-y', '-i', str(VIDEO), '-i', str(fin), '-map', '0:v', '-map', '1:a', '-c:v', 'copy', '-c:a', 'aac', '-b:a', '192k', '-t', f'{TOTAL}', '-movflags', '+faststart', str(out))
 chk = subprocess.run(['ffmpeg', '-hide_banner', '-i', str(out), '-af', 'loudnorm=print_format=json', '-f', 'null', '-'], capture_output=True, text=True).stderr
