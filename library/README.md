@@ -41,6 +41,8 @@ Locations (from the owner's iPhone Photos screenshots, 2026-12-02): lilies (phuk
 ## 2026-12-08 Brazil (16 photos, friend's trip photos sent by the owner)
 `brazil/brazil_NN.jpg`: 01 palm sunset from a car window, Rio (small plates, cars); 02 Sugarloaf from the sea; 03 sunset over the sea with boats; 04 yellow taxi with a readable plate (do not use); 05 tree and parked cars with readable plates (do not use); 06 view of Christ the Redeemer between buildings, Rio; 07 Marco Zero plaque, Recife (people's legs); 08 "Artesanato de Pernambuco" shop wall, Recife; 09 pedestrian street with Coca-Cola planters, Recife; 10 old street with people, Recife/Olinda; 11 colourful rooster statue, Recife; 12 bridge over the river with bougainvillea, Recife; 13 old tree behind a fence; 14 brick castle with two people from behind; 15 large painting in a brick hall; 16 brick arch with garden.
 
+Brazil batch 2 (photos 17-27 and brazil_videos/bv_01..12). Photos 17-24: Instituto Ricardo Brennand, Recife (model of the park, carved furniture, caryatid gazebo, arcade, framed landscapes, wooden statue with mirror, wax-figure room) and Iguazu falls. 25-27: Iguazu National Park visitor centre signpost, trail map, falls with the walkway (ARGENTINE side, Parque Nacional Iguazu). bv_01..08 = circular video messages of the friend talking to camera (her face and voice: do not use without her consent). bv_09 Recife/Olinda terrace with white columns, bv_10 Recife river and bridge, bv_11 Rio from a boat, bv_12 Iguazu falls 4K (GPS 25.69S 54.44W, Argentine side).
+
 ## Before using a photo in a video
 - Skip frames with readable car plates, names on receipts or cups, and recognisable people.
 - Photos that look AI-generated should not be used if the video claims "real photos".
