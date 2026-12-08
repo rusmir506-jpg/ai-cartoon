@@ -1,0 +1,30 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Лист финала</title>
+<style>html,body{margin:0;background:#07090d}</style>
+<script src="../../ep01/art/assets.js"></script><script src="../../ep02/art/assets2.js"></script><script src="../../ep03/art/assets3.js"></script><script src="../../ep04/art/assets4.js"></script><script src="../../ep05/art/assets5.js"></script><script src="assets6.js"></script></head>
+<body><div id="out"></div><script>
+const W = 1600, H = 1640;
+const label = (x, y, t, s = 22, c = '#e9e4d8', w = 700) => `<text x="${x}" y="${y}" fill="${c}" font-family="Inter" font-weight="${w}" font-size="${s}" text-anchor="middle">${t}</text>`;
+const panel = (x, y, w, h) => `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="16" fill="#0e141a" stroke="#1d2730" stroke-width="2"/>`;
+const at = (x, y, s, inner) => `<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
+const sub = (x, y, t) => label(x, y, t, 18, '#8a98a3', 600);
+const thumb = (x, y, inner, name, s = .2) => `<g transform="translate(${x} ${y})"><svg width="${1080 * s}" height="${1920 * s}" viewBox="0 0 1080 1920">${inner}</svg><rect width="${1080 * s}" height="${1920 * s}" fill="none" stroke="#2a3540" stroke-width="2"/></g>${label(x + 1080 * s / 2, y + 1920 * s + 26, name, 18)}`;
+globalThis.__T = .4;
+document.getElementById('out').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${defsCommon}
+<rect width="${W}" height="${H}" fill="#07090d"/>
+${label(W / 2, 64, 'ГИГАНТСКИЕ МУТАНТЫ', 52, '#c8ff6e', 900)}${label(W / 2, 104, 'Серия 6 «Река» · ФИНАЛ · новое', 24, '#8a98a3', 600)}
+${panel(30, 140, 760, 560)}${label(410, 182, 'МАМА ПОЁТ · АСЯ: СЕРОЕ ОТСТУПАЕТ', 24)}
+${at(560, 600, .72, momSinging(.4, 1))}
+${at(120, 650, 1.15, asya({ face: 'sing', hard: 2.9, torch: false }))}${at(250, 650, 1.15, asya({ face: 'calm', hard: 2.0, torch: false, green: .4 }))}
+${sub(120, 685, 'поёт')}${sub(250, 685, 'серое ушло')}${sub(560, 685, 'хриплый голос мамы')}
+${panel(810, 140, 760, 560)}${label(1190, 182, 'ГИГАНТ СВЕРНУЛСЯ ВОКРУГ ЗАВОДА', 24)}
+<clipPath id="gc"><rect x="830" y="200" width="720" height="460" rx="10"/></clipPath><g clip-path="url(#gc)"><g transform="translate(866 -40) scale(.6)">${bgFactory()}</g>${at(1180, 620, .5, giantCurl(.4, 0))}</g>
+${sub(1190, 685, 'спит, как кот вокруг печки')}
+${panel(30, 720, 1540, 380)}${label(800, 762, 'ЭПИЛОГ: ПАПА ОЧНУЛСЯ', 24)}
+<clipPath id="wd"><rect x="50" y="780" width="1500" height="300" rx="10"/></clipPath><g clip-path="url(#wd)"><g transform="translate(0 -400) scale(1.4)">${bgWard()}</g>
+${at(820, 1040, .8, fatherBed(.35, 1))}${at(1250, 1090, 1.0, asya({ face: 'calm', hard: 1.6, torch: false }))}</g>
+${label(W / 2, 1140, 'НОВЫЕ ФОНЫ (кадр 9:16)', 24)}
+${thumb(470, 1160, bgHighway() + floodWater(.4, .6, 1) + [400, 540, 680].map(x => `<g transform="translate(${x} 1230) scale(.25)">${car(1)}</g>`).join(''), 'Река на трассе')}
+${thumb(700, 1160, bgWard(), 'Палата')}
+${thumb(930, 1160, `<rect width="1080" height="1920" fill="#000"/><text x="540" y="960" fill="${PAL.eye}" font-family="Inter" font-weight="900" font-size="140" text-anchor="middle">КОНЕЦ</text>`, 'Финальная заставка')}
+</svg>`;
+</script></body></html>
