@@ -35,6 +35,9 @@ Locations (from the owner's iPhone Photos screenshots, 2026-12-02): lilies (phuk
 ## 2026-12-07 Mexico (5 photos)
 `photos/mexico_*.jpg`: cenote_boat and flamingos (full-size versions of the 2026-12-01 collage shots), sky_sea_hotel (view of the sea from a hotel, Cancun area), sunrise_palms (sunrise over the sea and palms), mall_canal (shopping centre with a canal; a cancunvisitor.com sign bottom-left and a guard, crop to the right side).
 
+## 2026-12-08 dreams clips (10 videos)
+`videos/dreams_N.*`: 1 Valencia marina (GPS 39.46N 0.33W); 2 port restaurant with yachts and people (no GPS, unused); 3 Louvre, Paris; 4 glass dome with frescoes (probably Paris, not confirmed); 5 Atlantis The Royal pool chairs, Dubai (25.14N 55.13E); 6 Dubai Marina at night (25.10N 55.14E); 7 blue lit restaurant with fountain-lamp, Turkey (36.88N 31.00E); 8 Singapore palms and towers (1.29N 103.85E); 9 sea from a boat, Phang Nga Bay (8.08N 98.46E); 10 beach with trees, Thailand (8.08N 98.68E).
+
 ## Before using a photo in a video
 - Skip frames with readable car plates, names on receipts or cups, and recognisable people.
 - Photos that look AI-generated should not be used if the video claims "real photos".
