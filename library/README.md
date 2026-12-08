@@ -38,6 +38,9 @@ Locations (from the owner's iPhone Photos screenshots, 2026-12-02): lilies (phuk
 ## 2026-12-08 dreams clips (10 videos)
 `videos/dreams_N.*`: 1 Valencia marina (GPS 39.46N 0.33W); 2 port restaurant with yachts and people (no GPS, unused); 3 Louvre, Paris; 4 glass dome with frescoes (probably Paris, not confirmed); 5 Atlantis The Royal pool chairs, Dubai (25.14N 55.13E); 6 Dubai Marina at night (25.10N 55.14E); 7 blue lit restaurant with fountain-lamp, Turkey (36.88N 31.00E); 8 Singapore palms and towers (1.29N 103.85E); 9 sea from a boat, Phang Nga Bay (8.08N 98.46E); 10 beach with trees, Thailand (8.08N 98.68E).
 
+## 2026-12-08 Brazil (16 photos, friend's trip photos sent by the owner)
+`brazil/brazil_NN.jpg`: 01 palm sunset from a car window, Rio (small plates, cars); 02 Sugarloaf from the sea; 03 sunset over the sea with boats; 04 yellow taxi with a readable plate (do not use); 05 tree and parked cars with readable plates (do not use); 06 view of Christ the Redeemer between buildings, Rio; 07 Marco Zero plaque, Recife (people's legs); 08 "Artesanato de Pernambuco" shop wall, Recife; 09 pedestrian street with Coca-Cola planters, Recife; 10 old street with people, Recife/Olinda; 11 colourful rooster statue, Recife; 12 bridge over the river with bougainvillea, Recife; 13 old tree behind a fence; 14 brick castle with two people from behind; 15 large painting in a brick hall; 16 brick arch with garden.
+
 ## Before using a photo in a video
 - Skip frames with readable car plates, names on receipts or cups, and recognisable people.
 - Photos that look AI-generated should not be used if the video claims "real photos".
