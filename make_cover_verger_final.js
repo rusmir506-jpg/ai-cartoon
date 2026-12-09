@@ -18,10 +18,11 @@ const C = `<div class="bg" style="background:#EDE6D8"></div><div class="wm" styl
 <div style="position:absolute;left:90px;top:230px;width:900px;height:1010px;background:url(${V('c_pool_right.jpg')}) center/cover;filter:saturate(1.15)"></div>
 <div style="position:absolute;left:90px;right:90px;top:1300px;text-align:center;color:#2f3d34"><div style="font:400 30px/1 TS;letter-spacing:.5em;margin-right:-.5em">ОТЕЛЬ НЕДЕЛИ</div><div style="font:400 118px/1.02 FR;margin-top:30px">Le Verger Maelvi</div><div style="font:400 30px/1 TS;letter-spacing:.4em;margin-top:30px;margin-right:-.4em">ГРИМО · ФРАНЦИЯ</div></div>`;
 
-const CF = tall => { const H = tall ? 1920 : 1350, ph = tall ? 1010 : 640, top = tall ? 230 : 130, ty = top + ph + (tall ? 70 : 50);
-  return `<style>html,body{height:${H}px}</style><div class="bg" style="background:#EDE6D8"></div><div class="wm" style="color:#3a4a3f;text-shadow:none;top:${tall ? 84 : 50}px">InVoyage</div>
-<div style="position:absolute;left:90px;top:${top}px;width:900px;height:${ph}px;background:url(${V('c_pool_right.jpg')}) center/cover;filter:saturate(1.15)"></div>
-<div style="position:absolute;left:60px;right:60px;top:${ty}px;text-align:center;color:#2f3d34"><div style="font:400 30px/1 TS;letter-spacing:.5em;margin-right:-.5em">ОТЕЛЬ НЕДЕЛИ</div><div style="font:400 ${tall ? 118 : 104}px/1.02 FR;margin-top:28px">Le Verger Maelvi</div><div style="font:400 30px/1 TS;letter-spacing:.4em;margin-top:28px;margin-right:-.4em">ГРИМО · ФРАНЦИЯ</div></div>`; };
+const CF = tall => { const H = tall ? 1920 : 1350, bot = tall ? 170 : 400;
+  return `<style>html,body{height:${H}px}</style><div class="bg" style="background-image:url(${V('c_breakfast.jpg')});filter:saturate(1.15) brightness(1.02)"></div>
+<div style="position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,8,.42),rgba(8,10,8,0) 24%,rgba(8,10,8,0) 46%,rgba(8,10,8,.82) 100%)"></div>
+<div class="wm" style="top:${tall ? 84 : 50}px">InVoyage</div>
+<div style="position:absolute;left:70px;right:70px;bottom:${bot}px;color:#fff;text-shadow:0 2px 22px rgba(0,0,0,.65)"><div style="font:400 30px/1 TS;letter-spacing:.42em">ОТЕЛЬ НЕДЕЛИ</div><div style="width:90px;height:2px;background:#fff;margin:32px 0"></div><div style="font:400 ${tall ? 128 : 108}px/1.02 FR">Le Verger<br>Maelvi</div><div style="font:400 34px/1 TS;letter-spacing:.3em;margin-top:28px">ГРИМО · ФРАНЦИЯ</div></div>`; };
 (async () => {
   const b = await chromium.launch();
   for (const [tall, nm] of [[true, '916'], [false, '45']]) {
