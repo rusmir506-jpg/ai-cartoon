@@ -64,6 +64,12 @@ const css = `*{margin:0;padding:0;box-sizing:border-box}
 .c45 .frm{top:333px;bottom:333px}
 .c45 .bd{top:340px}
 .stl{position:absolute;inset:0;background-size:cover;background-position:center;z-index:6}
+.ff-forum .stv,.ff-forum .stn,.ff-forum .stnum{font-family:FR,serif!important;font-weight:400!important;font-style:normal!important;letter-spacing:.01em}
+.ff-forum .stn{font-size:56px;letter-spacing:.06em;text-transform:uppercase}
+.ff-forum .stv{font-size:230px}
+.ff-forum .stv em{font-size:86px;font-family:TS,sans-serif;letter-spacing:.1em;text-transform:uppercase}
+.ff-forum .sts{font-family:TS,sans-serif!important;font-weight:400!important}
+.ff-forum .stnum{font-size:48px}
 .ty-sh{position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,10,12,.34) 0%,rgba(8,10,12,0) 22%,rgba(8,10,12,0) 38%,rgba(8,10,12,.6) 64%,rgba(8,10,12,.92) 100%)}
 .tyn{position:absolute;left:46px;bottom:480px;font-family:TS,serif;font-size:560px;line-height:.78;color:transparent;-webkit-text-stroke:2.5px rgba(255,255,255,.55);letter-spacing:-.03em;opacity:0}
 .tyb{color:#fff;position:absolute;left:72px;right:72px;bottom:150px;text-shadow:0 2px 24px rgba(0,0,0,.5)}
@@ -202,8 +208,8 @@ const NOTESCSS = `
 .luxe .nw span{display:inline-block;padding:20px 0 20px .3em;border-top:2px solid #C9A55C;border-bottom:2px solid #C9A55C}
 .luxe .n2{font-family:CG,serif;font-style:italic;font-weight:500;font-size:84px;color:#F6F1E7;text-shadow:0 3px 18px rgba(0,0,0,.5);opacity:0;margin-top:26px}
 `;
-const BODYCLS = (['greek', 'luxe', 'ticket'].includes(TL.style) ? TL.style : '') + (TL.theme ? ' ' + TL.theme : '');
-const html = '<meta charset="utf-8"><style>' + fonts + (TL.style === 'greek' || TL.style === 'ticket' ? greekFonts : '') + (TL.style === 'luxe' ? notesFonts : '') + css + (TL.style === 'greek' ? GREEKCSS : '') + (TL.style === 'luxe' ? NOTESCSS : '') + '</style><body class="' + BODYCLS + '"><div id="scenes"></div><div id="chk"></div>' +
+const BODYCLS = (['greek', 'luxe', 'ticket'].includes(TL.style) ? TL.style : '') + (TL.theme ? ' ' + TL.theme : '') + (TL.fontset ? ' ff-' + TL.fontset : '');
+const html = '<meta charset="utf-8"><style>' + fonts + (TL.style === 'greek' || TL.style === 'ticket' || TL.fontset ? greekFonts : '') + (TL.style === 'luxe' ? notesFonts : '') + css + (TL.style === 'greek' ? GREEKCSS : '') + (TL.style === 'luxe' ? NOTESCSS : '') + '</style><body class="' + BODYCLS + '"><div id="scenes"></div><div id="chk"></div>' +
   '<div id="top"><div class="cg wm">InVoyage</div><div class="mt cnt" id="cnt"></div></div><div id="dots"></div>' +
   '<div id="hint" class="mt">листай<svg width="40" height="22" viewBox="0 0 40 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M2 11h34M26 2l10 9-10 9"/></svg></div>' +
   '<div id="end"><img id="elogo" src="' + LOGO + '"><div id="etag">' + TL.end.tag + '</div></div>' +

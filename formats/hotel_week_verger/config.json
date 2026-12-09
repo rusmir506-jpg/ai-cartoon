@@ -14,12 +14,11 @@
       "scene": "card",
       "card": {
         "type": "cover",
-        "variant": "frame",
+        "variant": "still",
+        "still": "out/cover_verger_916.png",
         "kick": "отель недели",
         "l1": "Le Verger Maelvi",
-        "l2": "Grimaud · у Сен-Тропе",
-        "sub": "Франция",
-        "grade": "saturate(1.05) contrast(1.0) brightness(2.7)"
+        "l2": "Grimaud"
       },
       "photos": [
         {
@@ -193,5 +192,6 @@
       "text": "Новый отель — каждую сре́ду. Подписывайся, чтобы не пропустить.",
       "end": true
     }
-  ]
+  ],
+  "fontset": "forum"
 }
