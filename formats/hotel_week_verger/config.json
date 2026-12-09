@@ -1,0 +1,197 @@
+{
+  "name": "hotel_week_verger",
+  "renderer": "render_cards.js",
+  "style": "cards",
+  "hud": false,
+  "voice": "FGY2WhTYpPnrIDTdsKH5",
+  "model": "eleven_v3",
+  "music_script": "make_music3.py",
+  "vo_delay": 0.25,
+  "end_tag": "Новый отель<br>каждую среду.<br>Подписывайся,<br>чтобы не пропустить",
+  "beats": [
+    {
+      "text": "Отель недели: Ле Вергер Маэльви, Гримо, рядом с Сен-Тропе.",
+      "scene": "card",
+      "card": {
+        "type": "cover",
+        "variant": "frame",
+        "kick": "отель недели",
+        "l1": "Le Verger Maelvi",
+        "l2": "Grimaud · у Сен-Тропе",
+        "sub": "Франция",
+        "grade": "saturate(1.05) contrast(1.0) brightness(2.7)"
+      },
+      "photos": [
+        {
+          "img": "library/2026-12-09/verger/c_night_cover.jpg",
+          "move": [
+            0.5,
+            0.62,
+            1.35,
+            0.5,
+            0.62,
+            1.45
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Первое: небольшой отель на пятнадцать номеров. По данным сервисов бронирования, у номеров есть терраса с видом на сад или бассейн.",
+      "scene": "card",
+      "card": {
+        "type": "fact",
+        "n": "01",
+        "variant": "stat",
+        "grade": "saturate(1.12) contrast(1.05) brightness(1.04)",
+        "val": 15,
+        "unit": "номеров",
+        "name": "тихий отель",
+        "sub": "Небольшой отель, по данным сервисов бронирования. У номеров есть терраса."
+      },
+      "photos": [
+        {
+          "img": "library/2026-12-09/verger/c_room.jpg",
+          "move": [
+            0.5,
+            0.5,
+            1.0,
+            0.5,
+            0.5,
+            1.06
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Второе: отель стоит в парке площадью двенадцать тысяч квадратных метров, и в нём подогреваемый бассейн.",
+      "scene": "card",
+      "card": {
+        "type": "fact",
+        "n": "02",
+        "variant": "stat",
+        "grade": "saturate(1.12) contrast(1.05) brightness(1.04)",
+        "val": 12000,
+        "unit": "м²",
+        "name": "парка",
+        "sub": "Отель в парке площадью 12 000 м² с подогреваемым бассейном."
+      },
+      "photos": [
+        {
+          "img": "library/2026-12-09/verger/c_pool_right.jpg",
+          "move": [
+            0.5,
+            0.5,
+            1.0,
+            0.5,
+            0.5,
+            1.06
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Третье: до Сен-Тропе около пятнадцати минут на машине.",
+      "scene": "card",
+      "card": {
+        "type": "fact",
+        "n": "03",
+        "variant": "stat",
+        "grade": "saturate(1.12) contrast(1.05) brightness(1.04)",
+        "val": 15,
+        "unit": "минут",
+        "name": "до Сен-Тропе",
+        "sub": "Около 15 минут на машине до Сен-Тропе, до порта около 13 км."
+      },
+      "photos": [
+        {
+          "video": "library/2026-12-04/videos/saint_tropez_1.mov",
+          "start": 0.2
+        }
+      ]
+    },
+    {
+      "text": "Четвёртое: завтрак подают на террасе, с видом на парк, бассейн и горы Мор.",
+      "scene": "card",
+      "card": {
+        "type": "fact",
+        "n": "04",
+        "variant": "stat",
+        "grade": "saturate(1.12) contrast(1.05) brightness(1.04)",
+        "hero": "Завтрак",
+        "name": "на террасе",
+        "sub": "Завтрак на террасе с видом на парк, бассейн и горы Мор."
+      },
+      "photos": [
+        {
+          "img": "library/2026-12-09/verger/c_breakfast.jpg",
+          "move": [
+            0.5,
+            0.5,
+            1.0,
+            0.5,
+            0.5,
+            1.06
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Пятое: в парке есть тренажёрный зал и беседка, а вечером бассейн красиво подсвечен.",
+      "scene": "card",
+      "card": {
+        "type": "fact",
+        "n": "05",
+        "variant": "stat",
+        "grade": "saturate(1.1) contrast(1.05) brightness(1.5)",
+        "hero": "Вечер",
+        "name": "бассейн с подсветкой",
+        "sub": "В парке тренажёрный зал и беседка; вечером бассейн подсвечен."
+      },
+      "photos": [
+        {
+          "img": "library/2026-12-09/verger/c_night_close.jpg",
+          "move": [
+            0.5,
+            0.5,
+            1.0,
+            0.5,
+            0.5,
+            1.06
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Бассейн здесь сезонный, поэтому даты работы лучше уточнить у отеля.",
+      "scene": "card",
+      "card": {
+        "type": "fact",
+        "n": "06",
+        "variant": "stat",
+        "grade": "saturate(1.18) contrast(1.06) brightness(1.03)",
+        "nocount": true,
+        "kick": "сезон",
+        "hero": "Лето",
+        "name": "сезон бассейна",
+        "sub": "Бассейн сезонный: по данным листинга закрыт с 25 октября по 25 марта. Даты уточняйте у отеля."
+      },
+      "photos": [
+        {
+          "img": "library/2026-12-09/verger/c_sky_house.jpg",
+          "move": [
+            0.5,
+            0.5,
+            1.0,
+            0.5,
+            0.5,
+            1.06
+          ]
+        }
+      ]
+    },
+    {
+      "text": "Новый отель — каждую сре́ду. Подписывайся, чтобы не пропустить.",
+      "end": true
+    }
+  ]
+}
