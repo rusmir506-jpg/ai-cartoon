@@ -64,6 +64,13 @@ const css = `*{margin:0;padding:0;box-sizing:border-box}
 .c45 .frm{top:333px;bottom:333px}
 .c45 .bd{top:340px}
 .stl{position:absolute;inset:0;background-size:cover;background-position:center;z-index:6}
+.tt #top{top:175px}
+.tt.ff-mont .stv{font-size:124px}
+.tt.ff-mont .tyt{font-size:128px!important}
+.tt .stb{bottom:540px;right:150px}
+.tt .tyb{bottom:520px;right:150px}
+.tt .qb{bottom:540px}
+.tt #etag{top:1090px}
 .ff-mont .stv,.ff-mont .stn,.ff-mont .stnum{font-family:MT,sans-serif!important;font-style:normal!important;text-transform:uppercase}
 .ff-mont .stv{font-weight:700!important;font-size:140px;letter-spacing:-.01em;line-height:1}
 .ff-mont .stv b{font-weight:700}
@@ -218,7 +225,7 @@ const NOTESCSS = `
 .luxe .nw span{display:inline-block;padding:20px 0 20px .3em;border-top:2px solid #C9A55C;border-bottom:2px solid #C9A55C}
 .luxe .n2{font-family:CG,serif;font-style:italic;font-weight:500;font-size:84px;color:#F6F1E7;text-shadow:0 3px 18px rgba(0,0,0,.5);opacity:0;margin-top:26px}
 `;
-const BODYCLS = (['greek', 'luxe', 'ticket'].includes(TL.style) ? TL.style : '') + (TL.theme ? ' ' + TL.theme : '') + (TL.fontset ? ' ff-' + TL.fontset : '');
+const BODYCLS = (['greek', 'luxe', 'ticket'].includes(TL.style) ? TL.style : '') + (TL.theme ? ' ' + TL.theme : '') + (TL.fontset ? ' ff-' + TL.fontset : '') + (TL.tt ? ' tt' : '');
 const html = '<meta charset="utf-8"><style>' + fonts + (TL.style === 'greek' || TL.style === 'ticket' || TL.fontset ? greekFonts : '') + (TL.style === 'luxe' ? notesFonts : '') + css + (TL.style === 'greek' ? GREEKCSS : '') + (TL.style === 'luxe' ? NOTESCSS : '') + '</style><body class="' + BODYCLS + '"><div id="scenes"></div><div id="chk"></div>' +
   '<div id="top"><div class="cg wm">InVoyage</div><div class="mt cnt" id="cnt"></div></div><div id="dots"></div>' +
   '<div id="hint" class="mt">листай<svg width="40" height="22" viewBox="0 0 40 22" fill="none" stroke="#fff" stroke-width="3" stroke-linecap="round"><path d="M2 11h34M26 2l10 9-10 9"/></svg></div>' +

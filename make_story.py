@@ -84,7 +84,7 @@ def prep_img(img, zmax):
     return out, im.size
 
 
-TL = {"style": C.get("style", ""), "theme": C.get("theme", ""), "fontset": C.get("fontset", ""), "bg": (os.path.abspath(C["bg"]) if C.get("bg") else ""), "duration": D, "words": words, "beats": [], "bigs": [], "titles": [], "emojis": [], "stamps": [],
+TL = {"style": C.get("style", ""), "theme": C.get("theme", ""), "fontset": C.get("fontset", ""), "tt": bool(C.get("tt")), "bg": (os.path.abspath(C["bg"]) if C.get("bg") else ""), "duration": D, "words": words, "beats": [], "bigs": [], "titles": [], "emojis": [], "stamps": [],
       "end": {"t0": E, "tag": C.get("end_tag", "Подписывайся")}}
 hud = []
 last_stamp = 0
