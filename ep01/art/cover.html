@@ -1,0 +1,23 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>@font-face{font-family:Neucha;src:url(fonts/Neucha.ttf)}
+@font-face{font-family:Rubik;src:url(fonts/Rubik[wght].ttf);font-weight:100 900}body{margin:0}</style>
+<script src="art.js"></script></head><body><div id="r"></div><script>
+const A = ART, C = A.C, st = A.st;
+const T = (x, y, txt, size, fill, sw = 18, fam = 'Rubik', w = 900, rot = 0) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="${fam}" font-weight="${w}" font-size="${size}" fill="${fill}" stroke="${C.ink}" stroke-width="${sw}" paint-order="stroke" stroke-linejoin="round" transform="rotate(${rot},${x},${y})">${txt}</text>`;
+document.getElementById('r').innerHTML = `<svg xmlns="http://www.w3.org/2000/svg" width="1080" height="1920" viewBox="0 0 1080 1920">
+ <clipPath id="c"><rect width="1080" height="1920"/></clipPath><g clip-path="url(#c)">
+ <g transform="translate(770,980) scale(1.25) translate(-770,-980)">${A.BG.night({ litB: new Set([5]) })}</g>
+ ${A.rain(0.7, 90, 37, '#9fb0c8', 0.55)}
+ <rect width="1080" height="1920" fill="#0b0d14" opacity="0.3"/>
+ <circle cx="704" cy="920" r="170" fill="${C.lit}" opacity="0.16"/><circle cx="704" cy="920" r="105" fill="${C.lit}" opacity="0.22"/>
+ <rect x="670" y="891" width="68" height="59" fill="#ffe08a" stroke="${C.ink}" stroke-width="7"/>
+ <circle cx="704" cy="920" r="120" fill="none" stroke="${C.red}" stroke-width="12" stroke-dasharray="40 22"/>
+ <g transform="translate(300,2480) scale(1.75)">${A.zakhar({ look: [1, -0.6], brow: 1, mouth: -0.6, hold: 'phone', rec: true, armR: [-8, -120], armL: [14, 6] })}</g>
+ <rect x="300" y="290" width="480" height="100" rx="16" ${st(C.red)} transform="rotate(-3,540,340)"/>
+ ${T(540, 362, 'ПОХИЩЕНИЕ', 66, C.white, 0, 'Rubik', 900, -3)}
+ ${T(540, 540, 'НЕ ТА', 190, C.white, 26)}
+ ${T(540, 720, 'СМЕНА', 190, '#ffcf4a', 26)}
+ <rect x="390" y="770" width="300" height="84" rx="14" ${st(C.white)}/>
+ ${T(540, 830, 'СЕРИЯ 1', 54, C.ink, 0)}
+ </g></svg>`;
+</script></body></html>
