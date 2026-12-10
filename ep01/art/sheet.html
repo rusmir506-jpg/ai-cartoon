@@ -1,0 +1,55 @@
+<!DOCTYPE html><html><head><meta charset="utf-8">
+<style>
+@font-face{font-family:Neucha;src:url(fonts/Neucha.ttf)}
+@font-face{font-family:Rubik;src:url(fonts/Rubik[wght].ttf);font-weight:100 900}
+body{margin:0;background:#efe9dc}
+</style><script src="art.js"></script></head><body><div id="root"></div>
+<script>
+const A = ART, q = new URLSearchParams(location.search), which = q.get('s') || 'chars';
+const lbl = (x, y, t, sub) => `<text x="${x}" y="${y}" text-anchor="middle" font-family="Rubik" font-weight="800" font-size="52" fill="${A.C.ink}">${t}</text>` +
+  (sub ? `<text x="${x}" y="${y + 50}" text-anchor="middle" font-family="Neucha" font-size="38" fill="${A.C.greyblueDk}">${sub}</text>` : '');
+let svg;
+if (which === 'chars') {
+  const W = 2600, H = 1560;
+  const photo = (x, y, k, cross) => `<g transform="translate(${x},${y}) rotate(${k === 'misha' ? -4 : 5})">
+     <rect x="-170" y="-420" width="340" height="440" ${A.st(A.C.white)}/>
+     <rect x="-140" y="-390" width="280" height="330" fill="${A.C.greyblueLt}"/>
+     <g transform="translate(0,-60) scale(0.92)"><clipPath id="c${k}"><rect x="-152" y="-358" width="304" height="358"/></clipPath><g clip-path="url(#c${k})">${A.kid(k)}</g></g>
+     <rect x="-140" y="-390" width="280" height="330" fill="none" stroke="${A.C.ink}" stroke-width="7"/>
+     ${cross ? A.line('M-120,-370 L120,-80 M120,-370 L-120,-80', 10, A.C.red) : ''}
+     <text x="0" y="-12" text-anchor="middle" font-family="Neucha" font-size="40">${k === 'misha' ? 'Миша, 10' : 'Денис'}</text></g>`;
+  svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}">
+   <rect width="${W}" height="${H}" fill="${A.C.paper}"/>
+   <text x="80" y="110" font-family="Rubik" font-weight="900" font-size="72" fill="${A.C.ink}">«НЕ ТА СМЕНА» — ГЕРОИ</text>
+   <text x="80" y="170" font-family="Neucha" font-size="44" fill="${A.C.greyblueDk}">стиль «Дудл»: один контур, круглые головы, глаза смотрят вбок, плоские цвета</text>
+   <g transform="translate(380,1330)">${A.zakhar({ look: [1, 0], brow: 0.5, hold: 'phone', rec: true, armR: [-8, -120], holdL: 'flashlight', armL: [20, -60], flashAng: -150 })}</g>
+   ${lbl(380, 1430, 'ЗАХАР, 48', 'сантехник · телефон · фонарик')}
+   <g transform="translate(960,1330)">${A.olga({ look: [-1, 0.1], brow: -0.3, mouth: -0.3, holdL: 'phone2', armL: [-6, -115], armR: [14, 6] })}</g>
+   ${lbl(960, 1430, 'ОЛЬГА, 48', 'одноклассница · полиция')}
+   <g transform="translate(1500,1330)">${A.lena({ look: [-1, 0], brow: 0.8, mouth: -0.4, armR: [20, -150], armL: [10, 10] })}</g>
+   ${lbl(1500, 1430, 'ЛЕНА, 20', 'вожатая · знает правду')}
+   ${photo(1960, 720, 'misha')}${photo(2350, 760, 'denis', false)}
+   ${lbl(2150, 900, 'ДЕТИ', 'только на фото и в рисунках')}
+   <g transform="translate(2150,1200)">
+     <rect x="-230" y="-120" width="460" height="200" rx="40" ${A.st(A.C.navy)}/>
+     ${[...Array(15)].map((_, i) => { const h = 20 + Math.abs(Math.sin(i * 1.7)) * 70; return `<rect x="${-190 + i * 26}" y="${-20 - h / 2}" width="14" height="${h}" rx="7" fill="${A.C.red}"/>`; }).join('')}
+     <text x="0" y="60" text-anchor="middle" font-family="Neucha" font-size="40" fill="${A.C.white}">голосовое · 0:03</text></g>
+   ${lbl(2150, 1430, 'ЧУЖОЙ ГОЛОС', 'только из телефона')}
+  </svg>`;
+} else {
+  const sc = 0.42, fw = 1080 * sc, fh = 1920 * sc, gap = 40, W = 5 * fw + 6 * gap, H = fh + 300;
+  const frames = [
+    ['room', {}, 'КОРПУС', 'пустая кровать · список'],
+    ['gate', { lamp: false }, 'ВОРОТА, РАССВЕТ', 'панельный корпус · лес'],
+    ['workshop', {}, 'СТАРЫЙ ЦЕХ', 'кирпич · трубы · мел'],
+    ['boiler', {}, 'КОТЕЛЬНАЯ', 'встреча с вожатой'],
+    ['night', { litB: new Set([5]) }, 'НОЧЬ, ЛАГЕРЬ ЗАКРЫТ', 'одно окно горит'],
+  ];
+  svg = `<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}" viewBox="0 0 ${W} ${H}"><rect width="${W}" height="${H}" fill="${A.C.paper}"/>
+   <text x="${gap}" y="90" font-family="Rubik" font-weight="900" font-size="64" fill="${A.C.ink}">«НЕ ТА СМЕНА» — ФОНЫ (кадр 9:16)</text>` +
+   frames.map((f, i) => { const x = gap + i * (fw + gap), y = 140;
+     return `<g transform="translate(${x},${y}) scale(${sc})"><clipPath id="f${i}"><rect width="1080" height="1920"/></clipPath><g clip-path="url(#f${i})">${A.BG[f[0]](f[1])}${A.header()}</g><rect width="1080" height="1920" fill="none" stroke="${A.C.ink}" stroke-width="14"/></g>` +
+       `<text x="${x + fw / 2}" y="${y + fh + 60}" text-anchor="middle" font-family="Rubik" font-weight="800" font-size="40">${f[2]}</text><text x="${x + fw / 2}" y="${y + fh + 105}" text-anchor="middle" font-family="Neucha" font-size="34" fill="${A.C.greyblueDk}">${f[3]}</text>`; }).join('') + '</svg>';
+}
+document.getElementById('root').innerHTML = svg;
+</script></body></html>
