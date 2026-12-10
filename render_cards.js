@@ -12,7 +12,7 @@ TL.beats.forEach(b => { if (b.card && b.card.still) b.card.still = path.resolve(
 const F = 'file://' + path.resolve(__dirname, 'assets/fonts') + '/';
 const CYR = 'U+0301,U+0400-045F,U+0490-0491,U+04B0-04B1,U+2116';
 const ff = (fam, file, w, st) => ['cyrillic', 'latin'].map(s => '@font-face{font-family:' + fam + ';font-weight:' + w + ';font-style:' + (st || 'normal') + ";src:url('" + F + file + '-' + s + '-' + w + '-' + (st || 'normal') + ".woff2') format('woff2');" + (s === 'cyrillic' ? 'unicode-range:' + CYR + ';' : '') + '}').join('');
-const fonts = ff('OS', 'oswald', 500) + ff('OS', 'oswald', 600) + ff('OS', 'oswald', 700) + ff('MT', 'montserrat', 400) + ff('MT', 'montserrat', 500) + ff('MT', 'montserrat', 600) + ff('CG', 'cormorant-garamond', 500) + ff('CG', 'cormorant-garamond', 500, 'italic') + ff('CG', 'cormorant-garamond', 600);
+const fonts = ff('OS', 'oswald', 500) + ff('OS', 'oswald', 600) + ff('OS', 'oswald', 700) + ff('MT', 'montserrat', 400) + ff('MT', 'montserrat', 500) + ff('MT', 'montserrat', 600) + ff('MT', 'montserrat', 700) + ff('CG', 'cormorant-garamond', 500) + ff('CG', 'cormorant-garamond', 500, 'italic') + ff('CG', 'cormorant-garamond', 600);
 const notesFonts = ff('MS', 'marck-script', 400);
 const greekFonts = ff('FR', 'forum', 400) + ff('TS', 'tenor-sans', 400);
 const LOGO = 'file://' + path.resolve(__dirname, 'assets/invoyage_logo.jpg');
@@ -64,6 +64,16 @@ const css = `*{margin:0;padding:0;box-sizing:border-box}
 .c45 .frm{top:333px;bottom:333px}
 .c45 .bd{top:340px}
 .stl{position:absolute;inset:0;background-size:cover;background-position:center;z-index:6}
+.ff-mont .stv,.ff-mont .stn,.ff-mont .stnum{font-family:MT,sans-serif!important;font-style:normal!important;text-transform:uppercase}
+.ff-mont .stv{font-weight:700!important;font-size:140px;letter-spacing:-.01em;line-height:1}
+.ff-mont .stv b{font-weight:700}
+.ff-mont .stv em{font-family:MT,sans-serif;font-weight:600;font-size:64px;letter-spacing:.1em;margin-left:14px}
+.ff-mont .stn{font-weight:600!important;font-size:46px;letter-spacing:.14em}
+.ff-mont .stnum{font-weight:600!important;font-size:36px;letter-spacing:.2em}
+.ff-mont .sts{font-family:MT,sans-serif!important;font-weight:400!important}
+.ff-mont .tyt{font-family:MT,sans-serif!important;font-weight:700!important;letter-spacing:-.01em}
+.ff-mont .tyx{font-family:MT,sans-serif!important;font-style:normal!important;font-weight:600!important;font-size:64px;letter-spacing:.14em;text-transform:uppercase}
+.ff-mont .tyl{font-weight:600}
 .ff-forum .stv,.ff-forum .stn,.ff-forum .stnum{font-family:FR,serif!important;font-weight:400!important;font-style:normal!important;letter-spacing:.01em}
 .ff-forum .stn{font-size:56px;letter-spacing:.06em;text-transform:uppercase}
 .ff-forum .stv{font-size:230px}

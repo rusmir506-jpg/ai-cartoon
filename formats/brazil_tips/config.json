@@ -8,7 +8,7 @@
   "music_script": "make_music3.py",
   "vo_delay": 0.25,
   "end_tag": "Подписывайся,<br>чтобы не пропустить<br>новые идеи",
-  "fontset": "forum",
+  "fontset": "mont",
   "beats": [
     {
       "text": "Бразилия: Рио, Игуасу и Ресифи. Пять советов по рассказу подруги.",
@@ -21,7 +21,7 @@
         "l2": "пять советов",
         "sub": "",
         "grade": "saturate(1.2) contrast(1.08) brightness(1.05)",
-        "l1size": 150
+        "l1size": 140
       },
       "photos": [
         {
